@@ -1,0 +1,90 @@
+/* Ormi Media promo: shared look (palette, type, iPhone mockup, cards, app icons). */
+@font-face { font-family: "Ormi Sans"; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "Ormi Sans"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "Ormi Sans"; src: url("fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "Ormi Sans"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+@font-face { font-family: "Ormi Sans"; src: url("fonts/Inter-Black.otf"); font-weight: 900; }
+
+:root {
+  --teal: #003744;
+  --accent: #007a8c;
+  --gold: #e8cd96;
+  --red: #e5484d;
+  --blue: #2f7cf6;
+  --ink: #0e1a1f;
+  --muted: #6b7680;
+  --font: "Ormi Sans", Inter, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; background: #f7f7f8; font-family: var(--font); color: var(--ink); }
+
+.bg-studio {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, #f7f7f8 0%, #f1f1f2 45%, #e7e8e9 100%);
+}
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.red { color: var(--red); }
+.blue { color: var(--blue); }
+.word { display: inline-block; white-space: pre; }
+
+/* Headline type */
+.headline { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); }
+
+/* ---------- Titanium iPhone ---------- */
+.iphone {
+  position: relative; width: 380px; height: 790px; border-radius: 66px;
+  background: linear-gradient(140deg, #e4e1db 0%, #9b988f 14%, #d8d5cf 30%, #7f7c76 48%, #c9c6bf 66%, #8a877f 82%, #d6d3cc 100%);
+  box-shadow:
+    0 70px 110px -40px rgba(0, 40, 50, 0.5),
+    0 30px 50px -25px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 4px rgba(60, 58, 54, 0.35);
+}
+.iphone .btn { position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(90deg, #77746e, #d5d2cb, #8b8881); }
+.iphone .btn.a { left: -4px; top: 150px; height: 34px; }
+.iphone .btn.b { left: -4px; top: 205px; height: 62px; }
+.iphone .btn.c { left: -4px; top: 282px; height: 62px; }
+.iphone .btn.d { right: -4px; top: 230px; height: 96px; }
+.iphone .bezel { position: absolute; inset: 9px; border-radius: 58px; background: #060606; }
+.iphone .screen { position: absolute; inset: 20px; border-radius: 47px; overflow: hidden; background: #fff; }
+.iphone .island { position: absolute; top: 33px; left: 50%; width: 112px; height: 33px; margin-left: -56px; border-radius: 20px; background: #000; z-index: 20; }
+.iphone .glare {
+  position: absolute; inset: 20px; border-radius: 47px; z-index: 21; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 28%, rgba(255, 255, 255, 0) 42%);
+}
+.statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 8px 34px 0; font-weight: 600; font-size: 17px; z-index: 10; }
+.statusbar .icons { display: flex; gap: 6px; align-items: center; }
+.statusbar .bars { width: 18px; height: 11px; background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px, currentColor 5px 8px, transparent 8px 10px, currentColor 10px 13px, transparent 13px 15px, currentColor 15px 18px); clip-path: polygon(0 75%, 22% 75%, 22% 50%, 50% 50%, 50% 25%, 78% 25%, 78% 0, 100% 0, 100% 100%, 0 100%); }
+.statusbar .batt { width: 26px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; padding: 1.5px; opacity: 0.9; }
+.statusbar .batt i { display: block; height: 100%; width: 80%; background: currentColor; border-radius: 1.5px; }
+
+/* ---------- Floating white card ---------- */
+.fcard {
+  background: #fff; border-radius: 26px;
+  box-shadow: 0 30px 60px -24px rgba(0, 40, 50, 0.28), 0 8px 18px -8px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* ---------- Glossy app icon ---------- */
+.appicon {
+  width: 120px; height: 120px; border-radius: 30px; position: relative; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 26px 40px -16px rgba(0, 30, 40, 0.45), 0 6px 12px -4px rgba(0, 0, 0, 0.25), inset 0 -6px 12px rgba(0, 0, 0, 0.18), inset 0 2px 2px rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+.appicon::after {
+  content: ""; position: absolute; left: -10%; right: -10%; top: -40%; height: 85%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05));
+}
+.appicon img { width: 56%; height: 56%; position: relative; z-index: 1; filter: brightness(0) invert(1) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25)); }
+.appicon.tt img { filter: brightness(0) invert(1) drop-shadow(-3px -2px 0 #25f4ee) drop-shadow(3px 2px 0 #fe2c55); }
+.appicon.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.appicon.tt { background: linear-gradient(160deg, #2a2a2a, #000); }
+.appicon.yt { background: linear-gradient(160deg, #ff4b4b, #e00000); }
+.appicon.fb { background: linear-gradient(160deg, #3d8bff, #0866ff); }
+.appicon.wa { background: linear-gradient(160deg, #5ae882, #1fb855); }
+.appicon.th { background: linear-gradient(160deg, #333, #050505); }
+
+/* ---------- Ormi logo mark ---------- */
+.ormi-mark { width: 180px; height: 180px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 35% 28%, #0d7f90 0%, #00566a 45%, #003744 100%);
+  box-shadow: 0 40px 70px -26px rgba(0, 55, 68, 0.6), inset 0 3px 6px rgba(255, 255, 255, 0.25), inset 0 -10px 20px rgba(0, 0, 0, 0.25); }
+.ormi-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }

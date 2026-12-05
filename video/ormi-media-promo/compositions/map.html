@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0a1a24; overflow: hidden; }
+    #map-zoom, #map-cam { position: absolute; inset: 0; }
+    .map-vid-wrap { position: absolute; inset: 0; }
+    .map-vid-wrap video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #map-wrap-p { display: none; }
+    @media (orientation: portrait) { #map-wrap-l { display: none; } #map-wrap-p { display: block; } }
+    #map-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0, 20, 28, 0.55) 100%); }
+    #map-pins { position: absolute; inset: 0; }
+    .map-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    .map-pin .mk { position: absolute; left: -21px; top: -54px; width: 42px; height: 54px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.45)); transform-origin: 50% 100%; }
+    .map-pin .ring { position: absolute; left: -22px; top: -11px; width: 44px; height: 22px; border-radius: 50%; border: 3px solid rgba(232, 205, 150, 0.95); }
+    .map-pin .lab { position: absolute; top: -44px; white-space: nowrap; background: rgba(255,255,255,0.97); color: #0e1a1f; font-weight: 700; font-size: 28px; letter-spacing: -0.01em;
+      padding: 9px 18px; border-radius: 999px; box-shadow: 0 14px 28px -10px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 8px; }
+    .map-pin .lab img { width: 28px; height: 28px; }
+    .map-pin .lab.r { left: 28px; }
+    .map-pin .lab.l { right: 28px; }
+    .map-pin .lab.u { left: 0; top: -118px; }
+    #map-card { position: absolute; right: 70px; bottom: 56px; width: 600px; padding: 34px 40px; border-radius: 34px; background: #fff;
+      box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55); }
+    #map-card .q { font-size: 56px; font-weight: 800; letter-spacing: -0.035em; color: #0e1a1f; }
+    #map-card .s { margin-top: 8px; font-size: 34px; font-weight: 600; color: #007a8c; letter-spacing: -0.02em; }
+    #map-credit { position: absolute; left: 24px; bottom: 18px; font-size: 13px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.45); padding: 4px 10px; border-radius: 6px; }
+    @media (orientation: portrait) {
+      .map-pin .lab { font-size: 25px; padding: 8px 14px; }
+      #map-card { left: 90px; right: 90px; width: auto; bottom: 230px; text-align: center; }
+      #map-card .q { font-size: 72px; } #map-card .s { font-size: 42px; }
+    }
+  </style>
+  <div id="root" data-composition-id="map" data-width="1920" data-height="1080">
+    <div id="map-zoom">
+      <div id="map-cam" class="cam">
+        <div id="map-wrap-l" class="map-vid-wrap"><video id="map-vid-l" class="clip" src="assets/map/map-landscape.mp4" muted playsinline data-start="0" data-duration="4.2" data-track-index="0"></video></div>
+        <div id="map-wrap-p" class="map-vid-wrap"><video id="map-vid-p" class="clip" src="assets/map/map-portrait.mp4" muted playsinline data-start="0" data-duration="4.2" data-track-index="1"></video></div>
+        <div id="map-vignette"></div>
+        <div id="map-pins" data-layout-allow-overlap data-layout-allow-overflow></div>
+      </div>
+      <div id="map-card">
+        <div class="q">Έχεις επιχείρηση;</div>
+        <div class="s">Σε όλη την Ελλάδα</div>
+      </div>
+      <div id="map-credit" data-layout-ignore>Imagery: Esri, Maxar, Earthstar Geographics</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = ORMI.portrait();
+    const MODE = P ? "portrait" : "landscape";
+    const W = P ? 1080 : 1920, H = P ? 1920 : 1080;
+    // [id, lng, lat, label, side, appear(s), crete-only label]
+    const PINS = [
+      ["her", 25.134, 35.338, "<img src='assets/icons/coffee.svg' alt=''>Καφέ · Ηράκλειο", "r", 0.25, true],
+      ["cha", 24.018, 35.512, "Χανιά", "l", 1.78, true],
+      ["ret", 24.474, 35.366, "Ρέθυμνο", "r", 1.9, true],
+      ["ath", 23.727, 37.984, "Γυμναστήριο · Αθήνα", "r", 3.0, false],
+      ["pat", 21.76, 38.24, "Κατάστημα · Πάτρα", "l", 3.09, false],
+      ["kal", 22.12, 37.06, "Συνεργείο · Καλαμάτα", "l", 3.18, false],
+      ["the", 22.95, 40.64, "Κλινική · Θεσσαλονίκη", "r", 3.27, false],
+      ["lar", 22.42, 39.64, "E-shop · Λάρισα", "r", 3.36, false],
+      ["ioa", 20.85, 39.665, "Ξενοδοχείο · Ιωάννινα", "l", 3.45, false],
+      ["rho", 28.03, 36.24, "Beauty · Ρόδος", "r", 3.54, false],
+    ];
+    // Vertical frame: labels that would leave the frame sit above the pin or flip side.
+    const PORTRAIT_SIDE = { ioa: "u", rho: "l" };
+    const host = document.querySelector("#map-pins");
+    const MK = "<svg viewBox='0 0 42 54'><defs><linearGradient id='mg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#11a3b8'/><stop offset='1' stop-color='#005d6c'/></linearGradient></defs><path d='M21 53C21 53 2 31 2 20a19 19 0 0 1 38 0c0 11-19 33-19 33z' fill='url(#mg)' stroke='#fff' stroke-width='3'/><circle cx='21' cy='20' r='7' fill='#fff'/></svg>";
+    PINS.forEach((p) => {
+      const el = document.createElement("div");
+      el.className = "map-pin"; el.id = "map-pin-" + p[0];
+      p[4] = (P && PORTRAIT_SIDE[p[0]]) || p[4];
+      el.innerHTML = `<i class="ring"></i><div class="mk">${MK}</div><div class="lab ${p[4]}">${p[3]}</div>`;
+      host.appendChild(el);
+    });
+    // Pins ride on the baked camera: same path, same projection.
+    function place() {
+      const t = tl.time();
+      const cam = ORMI_MAP_CAMERA(t, MODE);
+      PINS.forEach((p) => {
+        const s = ORMI_MAP_PROJECT([p[1], p[2]], cam, W, H);
+        const el = document.querySelector("#map-pin-" + p[0]);
+        el.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px)`;
+      });
+    }
+    tl.fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: 4.2, ease: "none", onUpdate: place }, 0);
+    PINS.forEach((p) => {
+      const id = "#map-pin-" + p[0];
+      tl.fromTo(id + " .mk", { scale: 0, y: -30 }, { scale: 1, y: 0, duration: 0.32, ease: "back.out(3)" }, p[5]);
+      tl.fromTo(id + " .ring", { scale: 0.2, opacity: 1 }, { scale: 2.4, opacity: 0, duration: 0.7, ease: "power2.out" }, p[5] + 0.05);
+      const u = p[4] === "u";
+      tl.fromTo(id + " .lab", { opacity: 0, scale: 0.6, xPercent: u ? -50 : 0, y: u ? 16 : 0, x: u ? 0 : p[4] === "r" ? -16 : 16 },
+        { opacity: 1, scale: 1, xPercent: u ? -50 : 0, y: 0, x: 0, duration: 0.26, ease: "back.out(2)" }, p[5] + 0.08);
+      // Crete labels make way once the camera pulls back to all of Greece.
+      if (p[6]) tl.to(id + " .lab", { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, 2.3);
+    });
+    tl.fromTo("#map-card", { opacity: 0, y: 70, scale: 0.9, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.6)" }, 3.15);
+    ORMI.zoomIn(tl, "#map-zoom", 0);
+    ORMI.push(tl, "#map-cam", 4.2, 1, 1.04);
+    ORMI.zoomOut(tl, "#map-zoom", 4.2);
+    window.__timelines["map"] = tl;
+  </script>
+</template>

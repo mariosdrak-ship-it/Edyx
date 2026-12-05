@@ -1,0 +1,139 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #enter-zoom, #enter-cam { position: absolute; inset: 0; }
+    #enter-copy { position: absolute; left: 140px; top: 0; bottom: 0; width: 720px; display: flex; align-items: center; }
+    #enter-text { font-size: 104px; }
+    #enter-text .word { margin-right: 0.2em; }
+    #enter-stage { position: absolute; left: 1060px; top: 145px; width: 380px; height: 790px; perspective: 1500px; z-index: 10; }
+    #enter-orbit { position: absolute; left: 1250px; top: 540px; width: 0; height: 0; }
+    .enter-icon { position: absolute; left: -60px; top: -60px; }
+    /* Café reel */
+    .reel { position: absolute; inset: 0; overflow: hidden; background: #1d120b; }
+    #enter-reel-bg { position: absolute; inset: -10%; background: radial-gradient(ellipse at 40% 30%, #c98a54 0%, #7a4a2b 38%, #2b1a10 75%); }
+    .bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 160, 0.55), rgba(255, 214, 160, 0) 70%); }
+    #enter-table { position: absolute; left: -20%; right: -20%; bottom: -8%; height: 46%; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #5a3a24, #2e1d12); }
+    #enter-cup { position: absolute; left: 50%; top: 52%; width: 0; height: 0; }
+    .saucer { position: absolute; left: -130px; top: 92px; width: 260px; height: 64px; border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, #ffffff, #d9d6d1 70%); box-shadow: 0 18px 24px -8px rgba(0,0,0,0.6); }
+    .cupbody { position: absolute; left: -88px; top: 0; width: 176px; height: 124px; border-radius: 0 0 80px 80px; background: linear-gradient(90deg, #d8d4ce, #ffffff 40%, #e6e2dc 75%, #bcb7b0); }
+    .handle { position: absolute; left: 70px; top: 18px; width: 64px; height: 64px; border-radius: 50%; border: 14px solid #e8e4de; border-left-color: transparent; transform: rotate(10deg); }
+    .rim { position: absolute; left: -92px; top: -24px; width: 184px; height: 50px; border-radius: 50%; background: #f4f1ec; }
+    .latte { position: absolute; left: -80px; top: -18px; width: 160px; height: 40px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, #e9cfa7 0%, #c48a52 45%, #8d5428 100%); }
+    .heart { position: absolute; left: -24px; top: -12px; width: 48px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, #fbf1e1 30%, rgba(251, 241, 225, 0) 72%); }
+    .steam { position: absolute; left: -60px; top: -230px; width: 120px; height: 200px; overflow: visible; }
+    .reel-ui { position: absolute; inset: 0; z-index: 5; }
+    .reel-prog { position: absolute; top: 64px; left: 22px; right: 22px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.3); }
+    #enter-prog { height: 100%; width: 0; border-radius: 2px; background: #fff; }
+    .reel-side { position: absolute; right: 18px; bottom: 140px; display: flex; flex-direction: column; gap: 24px; }
+    .reel-side svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)); }
+    .reel-foot { position: absolute; left: 20px; bottom: 44px; right: 80px; display: flex; gap: 10px; align-items: center; }
+    .reel-foot .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #f0c27b, #c98a54); border: 2px solid #fff; }
+    .reel-foot i { height: 10px; flex: 1; border-radius: 5px; background: rgba(255,255,255,0.7); }
+    @media (orientation: portrait) {
+      #enter-copy { left: 60px; right: 60px; width: auto; top: 220px; bottom: auto; height: 300px; justify-content: center; text-align: center; }
+      #enter-text { font-size: 100px; }
+      #enter-stage { left: 350px; top: 800px; }
+      #enter-orbit { left: 540px; top: 1195px; }
+    }
+  </style>
+  <div id="root" data-composition-id="enter" data-width="1920" data-height="1080">
+    <div id="enter-zoom">
+      <div id="enter-cam" class="cam">
+        <div id="enter-copy">
+          <h2 id="enter-text" class="headline"><span class="word" id="enter-w1">Εδώ</span><span class="word" id="enter-w2">μπαίνουμε</span><span class="word" id="enter-w3" style="color: #007a8c">εμείς.</span></h2>
+        </div>
+        <div id="enter-orbit" data-layout-allow-overlap data-layout-allow-overflow>
+          <div id="enter-i1" class="enter-icon appicon ig"><img src="assets/icons/instagram.svg" alt="" /></div>
+          <div id="enter-i2" class="enter-icon appicon tt"><img src="assets/icons/tiktok.svg" alt="" /></div>
+          <div id="enter-i3" class="enter-icon appicon yt"><img src="assets/icons/youtube.svg" alt="" /></div>
+          <div id="enter-i4" class="enter-icon appicon fb"><img src="assets/icons/facebook.svg" alt="" /></div>
+          <div id="enter-i5" class="enter-icon appicon wa"><img src="assets/icons/whatsapp.svg" alt="" /></div>
+          <div id="enter-i6" class="enter-icon appicon th"><img src="assets/icons/threads.svg" alt="" /></div>
+        </div>
+        <div id="enter-stage">
+          <div id="enter-device" class="iphone">
+            <i class="btn a"></i><i class="btn b"></i><i class="btn c"></i><i class="btn d"></i>
+            <div class="bezel"></div>
+            <div class="screen">
+              <div class="reel">
+                <div id="enter-reel-bg"></div>
+                <i id="enter-b1" class="bokeh" style="left: 20px; top: 120px; width: 120px; height: 120px"></i>
+                <i id="enter-b2" class="bokeh" style="left: 220px; top: 60px; width: 160px; height: 160px"></i>
+                <i id="enter-b3" class="bokeh" style="left: 150px; top: 260px; width: 80px; height: 80px"></i>
+                <div id="enter-table"></div>
+                <div id="enter-cup">
+                  <svg class="steam" viewBox="0 0 120 200">
+                    <path id="enter-s1" d="M40 200 C 20 160, 60 130, 40 90 S 50 30, 40 0" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="8" stroke-linecap="round" />
+                    <path id="enter-s2" d="M78 200 C 98 160, 58 130, 78 90 S 68 30, 78 0" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="7" stroke-linecap="round" />
+                  </svg>
+                  <i class="saucer"></i><i class="handle"></i><i class="cupbody"></i><i class="rim"></i><i class="latte"></i><i class="heart"></i>
+                </div>
+                <div class="reel-ui">
+                  <div class="reel-prog"><div id="enter-prog"></div></div>
+                  <div class="reel-side">
+                    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M22 3L11 13M22 3l-7 19-4-9-9-4 20-6z"/></svg>
+                  </div>
+                  <div class="reel-foot"><span class="av"></span><i></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="island"></div>
+            <div class="glare"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 2.8;
+    ORMI.zoomIn(tl, "#enter-zoom", 0);
+    ORMI.push(tl, "#enter-cam", D, 1, 1.06);
+    ["#enter-w1", "#enter-w2", "#enter-w3"].forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, y: 50, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0.08 + i * 0.14);
+    });
+    // Phone swings in from the side, then turns away at the end.
+    tl.fromTo("#enter-device", { rotationY: 88, rotationX: 6, x: 260, opacity: 0.2, filter: "blur(10px)" },
+      { rotationY: -16, rotationX: 4, x: 0, opacity: 1, filter: "blur(0px)", duration: 0.62, ease: "expo.out" }, 0.0);
+    tl.to("#enter-device", { rotationY: 10, rotationX: 2, duration: 1.55, ease: "sine.inOut" }, 0.62);
+    tl.to("#enter-device", { rotationY: -100, x: -120, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in" }, 2.2);
+    // The reel plays.
+    tl.fromTo("#enter-prog", { width: "0%" }, { width: "100%", duration: D, ease: "none" }, 0);
+    tl.fromTo("#enter-reel-bg", { scale: 1, x: 0 }, { scale: 1.18, x: -18, duration: D, ease: "none" }, 0);
+    tl.fromTo("#enter-cup", { scale: 1, y: 0 }, { scale: 1.1, y: -10, duration: D, ease: "none" }, 0);
+    tl.fromTo("#enter-b1", { x: 0, y: 0 }, { x: 40, y: -30, duration: D, ease: "none" }, 0);
+    tl.fromTo("#enter-b2", { x: 0, y: 0 }, { x: -50, y: 20, duration: D, ease: "none" }, 0);
+    tl.fromTo("#enter-b3", { x: 0, y: 0 }, { x: 30, y: 40, duration: D, ease: "none" }, 0);
+    tl.fromTo("#enter-s1", { y: 30, opacity: 0.2 }, { y: -40, opacity: 0.9, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    tl.fromTo("#enter-s2", { y: 10, opacity: 0.8 }, { y: -50, opacity: 0.2, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+    // Icons spring out from behind the phone and orbit it in depth.
+    const P = ORMI.portrait();
+    const RX = P ? 420 : 400, RY = P ? 470 : 330;
+    const icons = ["#enter-i1", "#enter-i2", "#enter-i3", "#enter-i4", "#enter-i5", "#enter-i6"];
+    const springOut = gsap.parseEase("elastic.out(1, 0.55)"), flyOff = gsap.parseEase("power3.in");
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    // Radius as a pure function of time: spring out from behind the phone, fly off at the end.
+    const radius = (i, t) => springOut(clamp01((t - 0.5 - i * 0.07) / 0.7)) + 1.6 * flyOff(clamp01((t - 2.3) / 0.45));
+    function orbit() {
+      const t = tl.time();
+      icons.forEach((sel, i) => {
+        const a = (i / icons.length) * Math.PI * 2 + t * 1.05 - 0.6;
+        const r = radius(i, t);
+        const depth = Math.sin(a); // >0 in front of the phone
+        const el = document.querySelector(sel);
+        const s = 0.82 + 0.3 * (depth + 1) / 2;
+        el.style.transform = `translate(${(Math.cos(a) * RX * r).toFixed(1)}px, ${(depth * RY * 0.42 * r - Math.cos(a * 1.0) * 40 * r).toFixed(1)}px) scale(${(s * Math.min(1, 0.3 + r)).toFixed(3)})`;
+        el.style.zIndex = depth > 0 ? 30 : 1;
+        el.style.filter = depth > 0 ? "none" : `blur(${(1.5 * -depth * r).toFixed(2)}px)`;
+      });
+    }
+    icons.forEach((sel, i) => {
+      tl.fromTo(sel + " img", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.5 + i * 0.07);
+    });
+    tl.fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: D, ease: "none", onUpdate: orbit }, 0);
+    ORMI.zoomOut(tl, "#enter-zoom", D);
+    window.__timelines["enter"] = tl;
+  </script>
+</template>

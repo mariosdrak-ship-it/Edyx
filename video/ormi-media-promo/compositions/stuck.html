@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #stuck-zoom, #stuck-cam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #stuck-line { font-size: 112px; text-align: center; padding: 0 120px; }
+    #stuck-line .word { margin: 0 0.11em; }
+    @media (orientation: portrait) { #stuck-line { font-size: 108px; padding: 0 60px; line-height: 1.12; } }
+  </style>
+  <div id="root" data-composition-id="stuck" data-width="1920" data-height="1080">
+    <div id="stuck-zoom">
+      <div id="stuck-cam" class="cam">
+        <h1 id="stuck-line" class="headline">
+          <span class="word" id="stuck-w1">Έτσι,</span>
+          <span class="word" id="stuck-w2">η</span>
+          <span class="word" id="stuck-w3">επιχείρησή</span>
+          <span class="word" id="stuck-w4">σου</span>
+          <span class="word blue" id="stuck-w5">κολλάει</span>
+        </h1>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ORMI.zoomIn(tl, "#stuck-zoom", 0);
+    ORMI.push(tl, "#stuck-cam", 1.5, 1, 1.14);
+    ["#stuck-w1", "#stuck-w2", "#stuck-w3", "#stuck-w4", "#stuck-w5"].forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, y: 44, scale: 0.6, filter: "blur(10px)" },
+        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "back.out(2.2)" }, 0.08 + i * 0.13);
+    });
+    // "κολλάει" gets stuck: a short jammed shudder.
+    tl.fromTo("#stuck-w5", { x: 0 }, { x: 7, duration: 0.04, repeat: 7, yoyo: true, ease: "none" }, 0.82);
+    tl.to("#stuck-w5", { x: 0, duration: 0.04 }, 1.14);
+    window.__timelines["stuck"] = tl;
+  </script>
+</template>

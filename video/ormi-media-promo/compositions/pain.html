@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pain-zoom, #pain-cam { position: absolute; inset: 0; }
+    .pain-card { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 22px; padding: 26px 38px 26px 26px; white-space: nowrap; }
+    .pain-card .ic { width: 68px; height: 68px; border-radius: 20px; background: #fdecec; display: flex; align-items: center; justify-content: center; flex: none; }
+    .pain-card .ic svg { width: 36px; height: 36px; }
+    .pain-card .t { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="pain" data-width="1920" data-height="1080">
+    <div id="pain-zoom">
+      <div id="pain-cam" class="cam">
+        <div id="pain-c1" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="t"><span class="red">0</span> μηνύματα</span></div>
+        <div id="pain-c2" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span><span class="t"><span class="red">3</span> likes</span></div>
+        <div id="pain-c3" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="t"><span class="red">Κανένας</span> νέος πελάτης</span></div>
+        <div id="pain-c4" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><path d="M3 10v4h4l7 5V5L7 10H3z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span><span class="t">Ads <span class="red">χωρίς αποτέλεσμα</span></span></div>
+        <div id="pain-c5" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span class="t"><span class="red">Χαμένος</span> χρόνος</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = ORMI.portrait();
+    // [x, y, rotation, scale, depth blur] relative to frame centre
+    const L = P
+      ? [[-120, -600, -5, 0.95, 0], [180, -330, 4, 1.0, 0], [-60, -40, -2, 1.08, 0], [140, 270, 5, 0.92, 1.5], [-110, 560, -4, 1.0, 0]]
+      : [[-520, -270, -6, 0.95, 0], [470, -300, 5, 0.9, 1.5], [-450, 250, 4, 1.0, 0], [500, 220, -4, 1.05, 0], [10, -10, -2, 1.12, 0]];
+    ["#pain-c1", "#pain-c2", "#pain-c3", "#pain-c4", "#pain-c5"].forEach((c, i) => {
+      const [x, y, r, s, b] = L[i];
+      tl.fromTo(c, { xPercent: -50, yPercent: -50, x: x * 0.15, y: y * 0.15, rotation: -r * 2, scale: 0.35, opacity: 0, filter: "blur(22px)" },
+        { x, y, rotation: r, scale: s, opacity: 1, filter: `blur(${b}px)`, duration: 0.42, ease: "expo.out" }, 0.04 + i * 0.09);
+      tl.to(c, { x: x * 1.1, y: y * 1.1 - 14, rotation: r * 1.6, duration: 1.0, ease: "none" }, 0.46 + i * 0.09);
+    });
+    ORMI.zoomIn(tl, "#pain-zoom", 0);
+    ORMI.push(tl, "#pain-cam", 1.5, 1, 1.07);
+    ORMI.zoomOut(tl, "#pain-zoom", 1.5);
+    window.__timelines["pain"] = tl;
+  </script>
+</template>

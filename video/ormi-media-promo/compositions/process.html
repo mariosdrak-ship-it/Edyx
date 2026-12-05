@@ -1,0 +1,117 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #process-zoom, #process-cam { position: absolute; inset: 0; }
+    #process-title { position: absolute; left: 100px; right: 100px; top: 120px; text-align: center; font-size: 72px; }
+    #process-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    .process-card { position: absolute; left: 0; top: 0; width: 400px; height: 150px; border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+      box-shadow: 0 30px 60px -26px rgba(0, 40, 50, 0.35), 0 6px 14px -6px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(255,255,255,0.7); }
+    .process-card .n { font-size: 28px; font-weight: 800; color: #007a8c; letter-spacing: 0.04em; }
+    .process-card .t { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: #0e1a1f; line-height: 1.05; }
+    #process-c1 { background: linear-gradient(160deg, #eef8f6, #dcefeb); }
+    #process-c2 { background: linear-gradient(160deg, #fdf5ea, #f7e6cf); }
+    #process-c3 { background: linear-gradient(160deg, #eff3ff, #dde6fb); }
+    #process-c4 { background: linear-gradient(160deg, #f6effc, #e9dcf6); }
+    #process-c5 { background: linear-gradient(160deg, #eff9ea, #ddf0d3); }
+    #process-c6 { width: 540px; height: 210px; background: radial-gradient(circle at 25% 20%, #0b5566, #003744 70%); box-shadow: 0 40px 80px -24px rgba(0, 55, 68, 0.65), inset 0 1px 0 rgba(255,255,255,0.2); }
+    #process-c6 .n { color: #e8cd96; }
+    #process-c6 .t { color: #fff; }
+    #process-c6 .g { font-size: 28px; font-weight: 700; color: #e8cd96; letter-spacing: -0.01em; line-height: 1.2; }
+    @media (orientation: portrait) {
+      #process-title { top: 170px; font-size: 76px; left: 70px; right: 70px; line-height: 1.1; }
+      .process-card { width: 560px; height: 160px; }
+      #process-c6 { width: 720px; height: 230px; }
+    }
+  </style>
+  <div id="root" data-composition-id="process" data-width="1920" data-height="1080">
+    <div id="process-zoom">
+      <div id="process-cam" class="cam">
+        <h2 id="process-title" class="headline">Σε αναλαμβάνουμε από την αρχή ως το τέλος</h2>
+        <svg id="process-svg" width="1920" height="1920" data-layout-ignore>
+          <defs>
+            <filter id="process-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7" /></filter>
+            <mask id="process-m1" maskUnits="userSpaceOnUse"><path id="process-mk1" stroke="#fff" stroke-width="10" fill="none" /></mask>
+            <mask id="process-m2" maskUnits="userSpaceOnUse"><path id="process-mk2" stroke="#fff" stroke-width="10" fill="none" /></mask>
+            <mask id="process-m3" maskUnits="userSpaceOnUse"><path id="process-mk3" stroke="#fff" stroke-width="10" fill="none" /></mask>
+            <mask id="process-m4" maskUnits="userSpaceOnUse"><path id="process-mk4" stroke="#fff" stroke-width="10" fill="none" /></mask>
+            <mask id="process-m5" maskUnits="userSpaceOnUse"><path id="process-mk5" stroke="#fff" stroke-width="10" fill="none" /></mask>
+          </defs>
+          <path id="process-l1" mask="url(#process-m1)" stroke="#007a8c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" />
+          <path id="process-l2" mask="url(#process-m2)" stroke="#007a8c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" />
+          <path id="process-l3" mask="url(#process-m3)" stroke="#007a8c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" />
+          <path id="process-l4" mask="url(#process-m4)" stroke="#007a8c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" />
+          <path id="process-l5" mask="url(#process-m5)" stroke="#007a8c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" />
+          <g id="process-dot" opacity="0">
+            <circle r="16" fill="#18c3d9" filter="url(#process-glow)" opacity="0.9" />
+            <circle r="7" fill="#fff" stroke="#007a8c" stroke-width="3" />
+          </g>
+        </svg>
+        <div id="process-c1" class="process-card"><span class="n">01</span><span class="t">Στόχοι</span></div>
+        <div id="process-c2" class="process-card"><span class="n">02</span><span class="t">Market research</span></div>
+        <div id="process-c3" class="process-card"><span class="n">03</span><span class="t">Το offer σου</span></div>
+        <div id="process-c4" class="process-card"><span class="n">04</span><span class="t">Στρατηγική περιεχομένου</span></div>
+        <div id="process-c5" class="process-card"><span class="n">05</span><span class="t">Οργανικά &amp; paid ads</span></div>
+        <div id="process-c6" class="process-card"><span class="n">06</span><span class="t">Αποτελέσματα</span><span class="g">Στόχος: περισσότεροι πελάτες &amp; έσοδα</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = ORMI.portrait();
+    // Card centres and sizes.
+    const C = P
+      ? [[400, 560], [680, 790], [400, 1020], [680, 1250], [400, 1480], [540, 1740]]
+      : [[380, 430], [960, 430], [1540, 430], [1540, 790], [960, 790], [390, 790]];
+    const S = P ? [[560, 160], [560, 160], [560, 160], [560, 160], [560, 160], [720, 230]]
+      : [[400, 150], [400, 150], [400, 150], [400, 150], [400, 150], [540, 210]];
+    C.forEach(([x, y], i) => {
+      const el = document.querySelector("#process-c" + (i + 1));
+      el.style.left = x - S[i][0] / 2 + "px";
+      el.style.top = y - S[i][1] / 2 + "px";
+    });
+    // Connector from card i to card i+1 (drawn only as it happens).
+    function seg(i) {
+      const [ax, ay] = C[i], [bx, by] = C[i + 1];
+      const [aw, ah] = S[i], [bw, bh] = S[i + 1];
+      if (P) {
+        const sx = ax, sy = ay + ah / 2 + 8, ex = bx, ey = by - bh / 2 - 8;
+        return `M${sx} ${sy} C ${sx} ${sy + 50}, ${ex} ${ey - 50}, ${ex} ${ey}`;
+      }
+      if (Math.abs(ay - by) < 1) {
+        const dir = bx > ax ? 1 : -1;
+        const sx = ax + dir * (aw / 2 + 10), ex = bx - dir * (bw / 2 + 10);
+        return `M${sx} ${ay} Q ${(sx + ex) / 2} ${ay - 46}, ${ex} ${by}`;
+      }
+      const sy = ay + ah / 2 + 10, ey = by - bh / 2 - 10;
+      return `M${ax + 60} ${sy} C ${ax + 240} ${sy + 40}, ${bx + 240} ${ey - 40}, ${bx + 60} ${ey}`;
+    }
+    const dot = document.querySelector("#process-dot");
+    const T = [0.45, 1.05, 1.65, 2.3, 2.9, 3.55]; // card pop times
+    T.forEach((t, i) => {
+      tl.fromTo("#process-c" + (i + 1), { opacity: 0, scale: 0.4, y: 30, filter: "blur(12px)" },
+        { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "back.out(2)" }, t);
+      if (i === 0) return;
+      const d = seg(i - 1);
+      const line = document.querySelector("#process-l" + i), mk = document.querySelector("#process-mk" + i);
+      line.setAttribute("d", d); mk.setAttribute("d", d);
+      const len = mk.getTotalLength() || 300;
+      mk.setAttribute("stroke-dasharray", `${len} ${len + 20}`);
+      const st = t - 0.32;
+      const prog = { p: 0 };
+      tl.fromTo(mk, { attr: { "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power1.inOut" }, st);
+      tl.fromTo(prog, { p: 0 }, { p: 1, duration: 0.3, ease: "power1.inOut", onUpdate: () => {
+        const pt = mk.getPointAtLength(prog.p * len);
+        dot.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+      } }, st);
+      tl.fromTo(dot, { attr: { opacity: 0 } }, { attr: { opacity: 1 }, duration: 0.06 }, st);
+      tl.to(dot, { attr: { opacity: 0 }, duration: 0.08 }, t);
+    });
+    tl.fromTo("#process-c6", { boxShadow: "0 40px 80px -24px rgba(0,55,68,0.65), 0 0 0 0 rgba(232,205,150,0.8)" },
+      { boxShadow: "0 40px 80px -24px rgba(0,55,68,0.65), 0 0 0 26px rgba(232,205,150,0)", duration: 0.9, ease: "power2.out" }, 3.75);
+    tl.fromTo("#process-title", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 0.05);
+    ORMI.zoomIn(tl, "#process-zoom", 0);
+    ORMI.push(tl, "#process-cam", 5.0, 1, 1.06);
+    ORMI.zoomOut(tl, "#process-zoom", 5.0);
+    window.__timelines["process"] = tl;
+  </script>
+</template>

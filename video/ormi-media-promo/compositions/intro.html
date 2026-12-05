@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #intro-zoom, #intro-cam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #intro-line { font-size: 118px; text-align: center; padding: 0 120px; }
+    #intro-line .word { margin: 0 0.12em; }
+    @media (orientation: portrait) { #intro-line { font-size: 112px; padding: 0 70px; line-height: 1.12; } }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-zoom">
+      <div id="intro-cam" class="cam">
+        <h1 id="intro-line" class="headline">
+          <span class="word" id="intro-w1">Ανεβάζεις</span>
+          <span class="word" id="intro-w2">posts</span>
+          <span class="word" id="intro-w3">κάθε</span>
+          <span class="word" id="intro-w4">μέρα…</span>
+        </h1>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ORMI.push(tl, "#intro-cam", 1.0, 1, 1.07);
+    tl.fromTo("#intro-w1", { scale: 1.18 }, { scale: 1, duration: 0.16, ease: "back.out(2.4)" }, 0);
+    ["#intro-w2", "#intro-w3", "#intro-w4"].forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, y: 50, scale: 0.55, filter: "blur(10px)" },
+        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "back.out(2.4)" }, 0.16 + i * 0.15);
+    });
+    ORMI.zoomOut(tl, "#intro-zoom", 1.0);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

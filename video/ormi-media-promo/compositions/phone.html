@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #phone-zoom, #phone-cam { position: absolute; inset: 0; }
+    #phone-stage { position: absolute; left: 330px; top: 145px; perspective: 1600px; }
+    #phone-copy { position: absolute; left: 900px; top: 0; bottom: 0; width: 900px; display: flex; align-items: center; }
+    #phone-text { font-size: 92px; }
+    #phone-text .word { margin-right: 0.22em; }
+    .ig-post { position: absolute; inset: 0; background: #fff; color: #111; }
+    .ig-top { position: absolute; top: 58px; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-weight: 700; font-size: 20px; border-bottom: 1px solid #eee; }
+    .ig-head { position: absolute; top: 112px; left: 0; right: 0; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-weight: 600; font-size: 15px; }
+    .ig-ava { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #c9c9c9, #9a9a9a); border: 2px solid #fff; box-shadow: 0 0 0 1.5px #ddd; }
+    .ig-img { position: absolute; top: 170px; left: 0; right: 0; height: 340px; background: linear-gradient(160deg, #ecebe7, #d9d7d1); overflow: hidden; }
+    .ig-bag { position: absolute; left: 50%; top: 70px; width: 150px; height: 180px; margin-left: -75px; border-radius: 10px 10px 16px 16px; background: linear-gradient(160deg, #c8bfae, #a99f8c); box-shadow: 0 24px 30px -14px rgba(0,0,0,0.35); }
+    .ig-bag::before { content: ""; position: absolute; left: 40px; top: -38px; width: 70px; height: 60px; border: 7px solid #a99f8c; border-bottom: none; border-radius: 36px 36px 0 0; }
+    .ig-bag::after { content: ""; position: absolute; left: 50%; top: 70px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: rgba(255,255,255,0.45); }
+    .ig-actions { position: absolute; top: 522px; left: 14px; display: flex; gap: 16px; }
+    .ig-actions svg { width: 28px; height: 28px; }
+    .ig-lines { position: absolute; top: 566px; left: 16px; right: 60px; }
+    .ig-lines i { display: block; height: 10px; border-radius: 5px; background: #ececec; margin-bottom: 9px; }
+    #phone-insights { position: absolute; left: 14px; right: 14px; bottom: 26px; height: 120px; border-radius: 22px; background: #fff; padding: 16px 20px; z-index: 12;
+      box-shadow: 0 20px 40px -14px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.05); }
+    #phone-insights .lbl { font-size: 15px; font-weight: 600; color: #5f666c; }
+    #phone-insights .row { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+    #phone-count { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; color: #111; }
+    #phone-insights .unit { font-size: 22px; font-weight: 600; color: #666; }
+    #phone-insights .bar { position: absolute; right: 20px; bottom: 22px; display: flex; gap: 6px; align-items: flex-end; height: 50px; }
+    #phone-insights .bar i { width: 10px; border-radius: 3px; background: #e2e5e8; }
+    @media (orientation: portrait) {
+      #phone-stage { left: 350px; top: 860px; }
+      #phone-copy { left: 70px; top: 230px; bottom: auto; width: 940px; height: 520px; justify-content: center; text-align: center; }
+      #phone-text { font-size: 96px; }
+    }
+  </style>
+  <div id="root" data-composition-id="phone" data-width="1920" data-height="1080">
+    <div id="phone-zoom">
+      <div id="phone-cam" class="cam">
+        <div id="phone-stage">
+          <div id="phone-device" class="iphone">
+            <i class="btn a"></i><i class="btn b"></i><i class="btn c"></i><i class="btn d"></i>
+            <div class="bezel"></div>
+            <div class="screen">
+              <div class="ig-post" data-layout-ignore>
+                <div class="statusbar"><span>9:41</span><span class="icons"><i class="bars"></i><i class="batt"><i></i></i></span></div>
+                <div class="ig-top"><span>my_business</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></div>
+                <div class="ig-head"><i class="ig-ava"></i><span>my_business</span></div>
+                <div class="ig-img"><i class="ig-bag"></i></div>
+                <div class="ig-actions">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M22 3L11 13M22 3l-7 19-4-9-9-4 20-6z"/></svg>
+                </div>
+                <div class="ig-lines"><i style="width: 70%"></i><i style="width: 92%"></i><i style="width: 54%"></i></div>
+              </div>
+              <div id="phone-insights">
+                <div class="lbl">Insights</div>
+                <div class="row"><span id="phone-count">0</span><span class="unit">views</span></div>
+                <div class="bar"><i style="height: 8px"></i><i style="height: 12px"></i><i style="height: 6px"></i><i style="height: 10px"></i><i style="height: 7px"></i></div>
+              </div>
+            </div>
+            <div class="island"></div>
+            <div class="glare"></div>
+          </div>
+        </div>
+        <div id="phone-copy">
+          <h2 id="phone-text" class="headline">
+            <span class="word" id="phone-w1">…και</span><span class="word red" id="phone-w2">κανείς</span><span class="word" id="phone-w3">δεν</span><span class="word" id="phone-w4">τα</span><span class="word" id="phone-w5">βλέπει.</span>
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ORMI.zoomIn(tl, "#phone-zoom", 0);
+    ORMI.push(tl, "#phone-cam", 2.0, 1, 1.06);
+    tl.fromTo("#phone-device", { rotationY: -48, rotationX: 18, rotationZ: -8, y: 260, opacity: 0, filter: "blur(12px)" },
+      { rotationY: -14, rotationX: 5, rotationZ: -2, y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.0);
+    tl.to("#phone-device", { rotationY: -8, rotationX: 3, rotationZ: -1, duration: 1.4, ease: "sine.inOut" }, 0.55);
+    tl.fromTo("#phone-insights", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.35);
+    // Slow, disappointing count: 0 → 12 views.
+    const counter = { v: 0 };
+    tl.fromTo(counter, { v: 0 }, { v: 12, duration: 1.1, ease: "power1.out",
+      onUpdate: () => { document.querySelector("#phone-count").textContent = Math.round(counter.v); } }, 0.5);
+    ["#phone-w1", "#phone-w2", "#phone-w3", "#phone-w4", "#phone-w5"].forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.55 + i * 0.12);
+    });
+    tl.fromTo("#phone-w2", { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 0.9);
+    ORMI.zoomOut(tl, "#phone-zoom", 2.0);
+    window.__timelines["phone"] = tl;
+  </script>
+</template>

@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #logo-zoom, #logo-cam { position: absolute; inset: 0; }
+    #logo-lockup { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+    #logo-markwrap { position: absolute; left: -90px; top: -90px; }
+    #logo-text { position: absolute; left: -330px; top: -60px; height: 120px; display: flex; align-items: center; white-space: nowrap; font-size: 96px; font-weight: 800; letter-spacing: -0.04em; color: #0e1a1f; }
+    #logo-text .o { color: #007a8c; }
+    #logo-caret { display: inline-block; width: 6px; height: 92px; margin-left: 6px; background: #007a8c; border-radius: 3px; }
+    @media (orientation: portrait) {
+      #logo-text { left: -440px; width: 880px; top: 40px; justify-content: center; font-size: 92px; }
+    }
+  </style>
+  <div id="root" data-composition-id="logo" data-width="1920" data-height="1080">
+    <div id="logo-zoom">
+      <div id="logo-cam" class="cam">
+        <div id="logo-lockup" data-layout-allow-overflow>
+          <div id="logo-markwrap">
+            <div id="logo-mark" class="ormi-mark">
+              <svg viewBox="0 0 180 180"><path d="M72 56 L126 90 L72 124 Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round" /></svg>
+            </div>
+          </div>
+          <div id="logo-text"><span id="logo-typed"></span><i id="logo-caret"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const P = ORMI.portrait();
+    const FULL = "Content. Οργανωμένα.";
+    const SPLIT = 8; // "Content." in ink, the rest in teal
+    ORMI.zoomIn(tl, "#logo-zoom", 0);
+    ORMI.push(tl, "#logo-cam", 2.6, 1, 1.06);
+    tl.fromTo("#logo-mark", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 0.05);
+    // Slide the mark aside to make room for the line.
+    if (P) {
+      tl.fromTo("#logo-markwrap", { y: 0 }, { y: -110, duration: 0.42, ease: "power3.inOut" }, 0.62);
+      tl.fromTo("#logo-text", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+    } else {
+      tl.fromTo("#logo-markwrap", { x: 0 }, { x: -470, duration: 0.42, ease: "power3.inOut" }, 0.62);
+      tl.fromTo("#logo-text", { x: 0 }, { x: -20, duration: 0.01 }, 0);
+    }
+    const typed = document.querySelector("#logo-typed");
+    const o = { n: 0 };
+    tl.fromTo(o, { n: 0 }, { n: FULL.length, duration: 1.0, ease: "none", onUpdate: () => {
+      const n = Math.floor(o.n);
+      const a = FULL.slice(0, Math.min(n, SPLIT)), b = FULL.slice(SPLIT, Math.max(n, SPLIT));
+      typed.innerHTML = a + (b ? `<span class="o">${b}</span>` : "");
+    } }, 0.95);
+    tl.fromTo("#logo-caret", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.9);
+    tl.to("#logo-caret", { opacity: 0, duration: 0.05, repeat: 3, yoyo: true }, 2.0);
+    ORMI.zoomOut(tl, "#logo-zoom", 2.6);
+    window.__timelines["logo"] = tl;
+  </script>
+</template>

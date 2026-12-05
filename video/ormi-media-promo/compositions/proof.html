@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #proof-zoom, #proof-cam { position: absolute; inset: 0; }
+    #proof-dash { position: absolute; left: 170px; top: 120px; width: 1580px; height: 840px; border-radius: 40px; background: #fff; padding: 46px 56px;
+      box-shadow: 0 60px 120px -40px rgba(0, 40, 50, 0.35), 0 10px 24px -10px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(0,0,0,0.04); display: flex; flex-direction: column; }
+    #proof-head { display: flex; align-items: center; gap: 16px; font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
+    #proof-head i { width: 16px; height: 16px; border-radius: 50%; background: #2f7cf6; box-shadow: 0 0 0 7px rgba(47,124,246,0.15); flex: none; }
+    #proof-tiles { display: flex; gap: 18px; margin-top: 34px; }
+    .proof-tile { flex: 1; border-radius: 22px; background: #f5f7f9; padding: 20px 22px; }
+    .proof-tile .l { font-size: 25px; font-weight: 600; color: #4f5a63; white-space: nowrap; }
+    .proof-tile .v { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    #proof-chart { position: relative; flex: 1; margin-top: 30px; }
+    #proof-plot { position: absolute; left: 0; right: 0; top: 10px; bottom: 46px; }
+    #proof-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #proof-x { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; }
+    #proof-x span { position: absolute; transform: translateX(-50%); font-size: 26px; font-weight: 600; color: #5d6870; white-space: nowrap; }
+    #proof-tip { position: absolute; left: 83.333%; top: 0; width: 0; height: 0; }
+    #proof-tip .b { position: absolute; right: 20px; top: -6px; white-space: nowrap; background: #0e1a1f; color: #fff; font-size: 24px; font-weight: 700; padding: 12px 18px; border-radius: 14px; box-shadow: 0 16px 30px -12px rgba(0,0,0,0.45); }
+    #proof-tip .d { position: absolute; left: -11px; top: 0; width: 22px; height: 22px; margin-top: 0; border-radius: 50%; background: #2f7cf6; border: 4px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+    #proof-now { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 100px; font-size: 112px; }
+    @media (orientation: portrait) {
+      #proof-dash { left: 50px; top: 300px; width: 980px; height: 1320px; padding: 46px 44px; }
+      #proof-head { font-size: 48px; line-height: 1.1; }
+      #proof-tiles { flex-wrap: wrap; }
+      .proof-tile { flex: 0 0 calc(50% - 9px); }
+      .proof-tile:first-child { flex-basis: 100%; }
+      #proof-x span { font-size: 24px; }
+      #proof-now { font-size: 110px; padding: 0 60px; line-height: 1.12; }
+    }
+  </style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+    <div id="proof-zoom">
+      <div id="proof-cam" class="cam">
+        <div id="proof-dash">
+          <div id="proof-head"><i></i><span>Ο δικός μας λογαριασμός σε 7 μέρες</span></div>
+          <div id="proof-tiles">
+            <div class="proof-tile" id="proof-t1"><div class="l">Προβολές βίντεο</div><div class="v" id="proof-v1">0</div></div>
+            <div class="proof-tile" id="proof-t2"><div class="l">Προβολές προφίλ</div><div class="v" id="proof-v2">0</div></div>
+            <div class="proof-tile" id="proof-t3"><div class="l">Μου αρέσει</div><div class="v" id="proof-v3">0</div></div>
+            <div class="proof-tile" id="proof-t4"><div class="l">Σχόλια</div><div class="v" id="proof-v4">0</div></div>
+            <div class="proof-tile" id="proof-t5"><div class="l">Κοινοποιήσεις</div><div class="v" id="proof-v5">0</div></div>
+          </div>
+          <div id="proof-chart">
+            <div id="proof-plot">
+              <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="proof-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7cf6" stop-opacity="0.28" /><stop offset="1" stop-color="#2f7cf6" stop-opacity="0" /></linearGradient>
+                  <clipPath id="proof-clip"><rect id="proof-clip-r" x="0" y="-20" width="0" height="140" /></clipPath>
+                </defs>
+                <g stroke="#eef1f4" stroke-width="1" vector-effect="non-scaling-stroke">
+                  <line x1="0" y1="0" x2="600" y2="0" vector-effect="non-scaling-stroke" /><line x1="0" y1="33" x2="600" y2="33" vector-effect="non-scaling-stroke" />
+                  <line x1="0" y1="66" x2="600" y2="66" vector-effect="non-scaling-stroke" /><line x1="0" y1="100" x2="600" y2="100" vector-effect="non-scaling-stroke" />
+                </g>
+                <g clip-path="url(#proof-clip)">
+                  <path id="proof-area" fill="url(#proof-fill)" />
+                  <path id="proof-line" fill="none" stroke="#2f7cf6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                </g>
+              </svg>
+              <div id="proof-tip"><i class="d"></i><div class="b">Σύνολο 417.8K προβολές</div></div>
+            </div>
+            <div id="proof-x">
+              <span style="left: 0%; transform: none">27 Νοε</span><span style="left: 16.667%">28 Νοε</span><span style="left: 33.333%">29 Νοε</span><span style="left: 50%">30 Νοε</span><span style="left: 66.667%">1 Δεκ</span><span style="left: 83.333%">2 Δεκ</span><span style="left: 100%; transform: translateX(-100%)">3 Δεκ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h2 id="proof-now" class="headline">Τώρα, για το δικό σου brand.</h2>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Chart shape only (no axis values): views per day, peak on 2 Δεκ.
+    const V = [0.07, 0.1, 0.14, 0.22, 0.43, 0.96, 0.58];
+    const pts = V.map((v, i) => [i * 100, 100 - v * 100]);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2;
+      d += ` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
+    }
+    document.querySelector("#proof-line").setAttribute("d", d);
+    document.querySelector("#proof-area").setAttribute("d", d + " L 600 100 L 0 100 Z");
+    document.querySelector("#proof-tip").style.top = (100 - V[5] * 100) + "%";
+    ORMI.zoomIn(tl, "#proof-zoom", 0);
+    ORMI.push(tl, "#proof-cam", 3.2, 1, 1.05);
+    tl.fromTo("#proof-dash", { y: 420, opacity: 0, rotationX: 18, filter: "blur(10px)" }, { y: 0, opacity: 1, rotationX: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.0);
+    // Counters roll up.
+    const fmt = [(v) => v.toFixed(1) + "K", (v) => v.toFixed(1) + "K", (v) => Math.round(v) + "K", (v) => String(Math.round(v)), (v) => v.toFixed(1) + "K"];
+    const target = [417.8, 2.6, 24, 234, 16.3];
+    target.forEach((tv, i) => {
+      const o = { v: 0 };
+      tl.fromTo("#proof-t" + (i + 1), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.25 + i * 0.06);
+      tl.fromTo(o, { v: 0 }, { v: tv, duration: 1.1, ease: "power3.out", onUpdate: () => { document.querySelector("#proof-v" + (i + 1)).textContent = fmt[i](o.v); } }, 0.3 + i * 0.06);
+    });
+    tl.fromTo("#proof-clip-r", { attr: { width: 0 } }, { attr: { width: 620 }, duration: 0.85, ease: "power1.inOut" }, 0.45);
+    tl.fromTo("#proof-tip .d", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 1.18);
+    tl.fromTo("#proof-tip .b", { opacity: 0, x: 20, scale: 0.85 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.24);
+    // Then: now for your brand.
+    tl.to("#proof-dash", { scale: 0.86, opacity: 0.18, filter: "blur(10px)", duration: 0.3, ease: "power2.inOut" }, 2.3);
+    tl.fromTo("#proof-now", { opacity: 0, scale: 1.15, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out" }, 2.32);
+        ORMI.zoomOut(tl, "#proof-zoom", 3.2);
+    ORMI.zoomOut(tl, "#proof-now", 3.2);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

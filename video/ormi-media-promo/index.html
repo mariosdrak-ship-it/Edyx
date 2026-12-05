@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Ormi Media promo (1920×1080)</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/ormi.js"></script>
+    <script src="assets/map/camera.js"></script>
+    <link rel="stylesheet" href="assets/shared.css" />
+    <style>
+      html, body { width: 1920px; height: 1080px; }
+      #main { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="27.4" data-width="1920" data-height="1080">
+      <div id="studio-bg" class="bg-studio clip" data-start="0" data-duration="27.4" data-track-index="0"></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="1.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="phone" data-composition-id="phone" data-composition-src="compositions/phone.html" data-start="1.0" data-duration="2.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="pain" data-composition-id="pain" data-composition-src="compositions/pain.html" data-start="3.0" data-duration="1.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="stuck" data-composition-id="stuck" data-composition-src="compositions/stuck.html" data-start="4.5" data-duration="1.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="rivals" data-composition-id="rivals" data-composition-src="compositions/rivals.html" data-start="6.0" data-duration="1.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="map" data-composition-id="map" data-composition-src="compositions/map.html" data-start="7.4" data-duration="4.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="enter" data-composition-id="enter" data-composition-src="compositions/enter.html" data-start="11.6" data-duration="2.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="process" data-composition-id="process" data-composition-src="compositions/process.html" data-start="14.4" data-duration="5.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="19.4" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="logo" data-composition-id="logo" data-composition-src="compositions/logo.html" data-start="22.6" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="25.2" data-duration="2.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="27.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/audio/sfx.wav" data-start="0" data-duration="27.4" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#studio-bg", { opacity: 1, duration: 27.4, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

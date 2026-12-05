@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rivals-black { position: absolute; inset: 0; background: #000; }
+    #rivals-glow { position: absolute; left: 50%; top: 50%; width: 1400px; height: 900px; margin: -450px 0 0 -700px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 122, 140, 0.45) 0%, rgba(0, 55, 68, 0.22) 35%, rgba(0, 0, 0, 0) 70%); }
+    #rivals-cam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #rivals-text { color: #fff; font-size: 96px; font-weight: 700; letter-spacing: -0.03em; text-align: center; padding: 0 120px; }
+    @media (orientation: portrait) { #rivals-text { font-size: 100px; padding: 0 70px; line-height: 1.15; } }
+  </style>
+  <div id="root" data-composition-id="rivals" data-width="1920" data-height="1080">
+    <div id="rivals-black"></div>
+    <div id="rivals-glow"></div>
+    <div id="rivals-cam" class="cam">
+      <h2 id="rivals-text">και ο ανταγωνισμός προχωράει.</h2>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    ORMI.push(tl, "#rivals-cam", 1.4, 1, 1.06);
+    tl.fromTo("#rivals-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.1, duration: 1.0, ease: "sine.out" }, 0);
+    tl.fromTo("#rivals-text", { opacity: 0, filter: "blur(30px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.55, ease: "power2.out" }, 0.08);
+    tl.to("#rivals-text", { opacity: 0, y: -90, filter: "blur(14px)", duration: 0.36, ease: "power2.in" }, 1.0);
+    tl.to("#rivals-glow", { opacity: 0.3, duration: 0.36, ease: "power2.in" }, 1.0);
+    window.__timelines["rivals"] = tl;
+  </script>
+</template>
