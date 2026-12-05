@@ -1,27 +1,45 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; }
-    #rivals-black { position: absolute; inset: 0; background: #000; }
-    #rivals-glow { position: absolute; left: 50%; top: 50%; width: 1400px; height: 900px; margin: -450px 0 0 -700px; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 122, 140, 0.45) 0%, rgba(0, 55, 68, 0.22) 35%, rgba(0, 0, 0, 0) 70%); }
+    #rivals-black { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, #2a2a2a 0%, #101010 55%, #050505 100%); }
+    #rivals-lines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 2px, rgba(0,0,0,0) 2px 6px); mix-blend-mode: screen; }
     #rivals-cam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-    #rivals-text { color: #fff; font-size: 96px; font-weight: 700; letter-spacing: -0.03em; text-align: center; padding: 0 120px; }
-    @media (orientation: portrait) { #rivals-text { font-size: 100px; padding: 0 70px; line-height: 1.15; } }
+    #rivals-wrap { position: relative; }
+    .rivals-t { color: #fff; font-size: 82px; font-weight: 600; letter-spacing: -0.025em; text-align: center; white-space: nowrap;
+      text-shadow: 0 0 18px rgba(255,255,255,0.55), 0 0 60px rgba(255,255,255,0.25); }
+    #rivals-r, #rivals-c { position: absolute; left: 0; top: 0; mix-blend-mode: screen; text-shadow: none; }
+    #rivals-r { color: rgba(255, 60, 60, 0.7); }
+    #rivals-c { color: rgba(60, 220, 255, 0.7); }
+    #rivals-band { position: absolute; left: 0; right: 0; top: 50%; height: 120px; margin-top: -60px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.05), rgba(255,255,255,0)); }
+    @media (orientation: portrait) { .rivals-t { font-size: 56px; } }
   </style>
   <div id="root" data-composition-id="rivals" data-width="1920" data-height="1080">
     <div id="rivals-black"></div>
-    <div id="rivals-glow"></div>
     <div id="rivals-cam" class="cam">
-      <h2 id="rivals-text">και ο ανταγωνισμός προχωράει.</h2>
+      <div id="rivals-wrap">
+        <h2 id="rivals-r" class="rivals-t" aria-hidden="true">και ο ανταγωνισμός προχωράει.</h2>
+        <h2 id="rivals-c" class="rivals-t" aria-hidden="true">και ο ανταγωνισμός προχωράει.</h2>
+        <h2 id="rivals-text" class="rivals-t">και ο ανταγωνισμός προχωράει.</h2>
+      </div>
     </div>
+    <div id="rivals-band"></div>
+    <div id="rivals-lines"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    ORMI.push(tl, "#rivals-cam", 1.4, 1, 1.06);
-    tl.fromTo("#rivals-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.1, duration: 1.0, ease: "sine.out" }, 0);
-    tl.fromTo("#rivals-text", { opacity: 0, filter: "blur(30px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.55, ease: "power2.out" }, 0.08);
-    tl.to("#rivals-text", { opacity: 0, y: -90, filter: "blur(14px)", duration: 0.36, ease: "power2.in" }, 1.0);
-    tl.to("#rivals-glow", { opacity: 0.3, duration: 0.36, ease: "power2.in" }, 1.0);
+    // Old-screen look from the reference: scanlines, glowing text that blurs in with an RGB split and a rolling band.
+    ORMI.push(tl, "#rivals-cam", 1.4, 1.04, 1.1);
+    tl.fromTo("#rivals-text", { opacity: 0, filter: "blur(18px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 0.02);
+    tl.fromTo("#rivals-r", { x: -16, opacity: 0.9 }, { x: 0, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.02);
+    tl.fromTo("#rivals-c", { x: 16, opacity: 0.9 }, { x: 0, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.02);
+    // glitch flicks
+    [[0.45, -10], [0.9, 8]].forEach(([t, dx]) => {
+      tl.fromTo("#rivals-r", { x: dx, opacity: 0.8 }, { x: 0, opacity: 0, duration: 0.12, ease: "none" }, t);
+      tl.fromTo("#rivals-c", { x: -dx, opacity: 0.8 }, { x: 0, opacity: 0, duration: 0.12, ease: "none" }, t);
+      tl.fromTo("#rivals-text", { x: dx * 0.5 }, { x: 0, duration: 0.12, ease: "none" }, t);
+    });
+    tl.fromTo("#rivals-band", { y: -620 }, { y: 620, duration: 1.4, ease: "none" }, 0);
+    tl.to("#rivals-wrap", { opacity: 0, y: -40, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, 1.08);
     window.__timelines["rivals"] = tl;
   </script>
 </template>

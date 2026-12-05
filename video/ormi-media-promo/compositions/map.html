@@ -1,12 +1,21 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; background: #0a1a24; overflow: hidden; }
+    #root { position: absolute; inset: 0; background: #e9e6dc; overflow: hidden; }
     #map-zoom, #map-cam { position: absolute; inset: 0; }
     .map-vid-wrap { position: absolute; inset: 0; }
     .map-vid-wrap video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
     #map-wrap-p { display: none; }
     @media (orientation: portrait) { #map-wrap-l { display: none; } #map-wrap-p { display: block; } }
-    #map-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0, 20, 28, 0.55) 100%); }
+    #map-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 80% at 50% 50%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.45) 100%); }
+    #map-big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #map-big h2 { font-size: 168px; font-weight: 800; letter-spacing: -0.045em; color: #0b0b0c; white-space: nowrap;
+      text-shadow: 0 0 24px rgba(255,255,255,0.9), 0 0 4px rgba(255,255,255,0.9); }
+    #map-intro { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #map-icon { position: relative; width: 170px; height: 170px; border-radius: 42px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #ffffff, #e9ecef); box-shadow: 0 30px 50px -18px rgba(0, 30, 40, 0.4), inset 0 -6px 12px rgba(0,0,0,0.08), inset 0 2px 2px #fff; }
+    #map-icon .disc { width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #22c0d4, #007a8c 60%, #003744); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 3px 6px rgba(255,255,255,0.35); }
+    #map-icon .dot { width: 34px; height: 34px; border-radius: 50%; background: #3849ef; border: 6px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    #map-ring { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 18px solid rgba(56, 73, 239, 0.55); filter: blur(4px); }
     #map-pins { position: absolute; inset: 0; }
     .map-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; }
     .map-pin .mk { position: absolute; left: -21px; top: -54px; width: 42px; height: 54px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.45)); transform-origin: 50% 100%; }
@@ -17,15 +26,17 @@
     .map-pin .lab.r { left: 28px; }
     .map-pin .lab.l { right: 28px; }
     .map-pin .lab.u { left: 0; top: -118px; }
-    #map-card { position: absolute; right: 70px; bottom: 56px; width: 600px; padding: 34px 40px; border-radius: 34px; background: #fff;
+    #map-card { position: absolute; right: 70px; bottom: 56px; padding: 26px 40px; border-radius: 34px; background: #fff;
       box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55); }
     #map-card .q { font-size: 56px; font-weight: 800; letter-spacing: -0.035em; color: #0e1a1f; }
-    #map-card .s { margin-top: 8px; font-size: 34px; font-weight: 600; color: #007a8c; letter-spacing: -0.02em; }
-    #map-credit { position: absolute; left: 24px; bottom: 18px; font-size: 13px; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.45); padding: 4px 10px; border-radius: 6px; }
+    #map-card .s { font-size: 50px; font-weight: 700; color: #0b0b0c; letter-spacing: -0.03em; display: flex; align-items: center; gap: 14px; }
+    #map-card .s i { width: 18px; height: 18px; border-radius: 50%; background: #3849ef; box-shadow: 0 0 0 6px rgba(56,73,239,0.2); }
+    #map-credit { position: absolute; left: 24px; bottom: 18px; font-size: 13px; color: rgba(0,0,0,0.6); background: rgba(255,255,255,0.7); padding: 4px 10px; border-radius: 6px; }
     @media (orientation: portrait) {
       .map-pin .lab { font-size: 25px; padding: 8px 14px; }
       #map-card { left: 90px; right: 90px; width: auto; bottom: 230px; text-align: center; }
-      #map-card .q { font-size: 72px; } #map-card .s { font-size: 42px; }
+      #map-card .s { font-size: 62px; justify-content: center; }
+      #map-big h2 { font-size: 132px; white-space: normal; text-align: center; line-height: 1.0; padding: 0 40px; }
     }
   </style>
   <div id="root" data-composition-id="map" data-width="1920" data-height="1080">
@@ -36,11 +47,12 @@
         <div id="map-vignette"></div>
         <div id="map-pins" data-layout-allow-overlap data-layout-allow-overflow></div>
       </div>
+      <div id="map-big" data-layout-allow-overflow><h2 id="map-big-t">Έχεις επιχείρηση;</h2></div>
       <div id="map-card">
-        <div class="q">Έχεις επιχείρηση;</div>
-        <div class="s">Σε όλη την Ελλάδα</div>
+        <div class="s"><i></i>Σε όλη την Ελλάδα</div>
       </div>
-      <div id="map-credit" data-layout-ignore>Imagery: Esri, Maxar, Earthstar Geographics</div>
+      <div id="map-credit" data-layout-ignore>Map: Esri, HERE, Garmin, © OpenStreetMap contributors</div>
+      <div id="map-intro" class="bg-studio"><div id="map-ring"></div><div id="map-icon"><div class="disc"><i class="dot"></i></div></div></div>
     </div>
   </div>
   <script>
@@ -50,16 +62,16 @@
     const W = P ? 1080 : 1920, H = P ? 1920 : 1080;
     // [id, lng, lat, label, side, appear(s), crete-only label]
     const PINS = [
-      ["her", 25.134, 35.338, "<img src='assets/icons/coffee.svg' alt=''>Καφέ · Ηράκλειο", "r", 0.25, true],
-      ["cha", 24.018, 35.512, "Χανιά", "l", 1.78, true],
-      ["ret", 24.474, 35.366, "Ρέθυμνο", "r", 1.9, true],
-      ["ath", 23.727, 37.984, "Γυμναστήριο · Αθήνα", "r", 3.0, false],
-      ["pat", 21.76, 38.24, "Κατάστημα · Πάτρα", "l", 3.09, false],
-      ["kal", 22.12, 37.06, "Συνεργείο · Καλαμάτα", "l", 3.18, false],
-      ["the", 22.95, 40.64, "Κλινική · Θεσσαλονίκη", "r", 3.27, false],
-      ["lar", 22.42, 39.64, "E-shop · Λάρισα", "r", 3.36, false],
-      ["ioa", 20.85, 39.665, "Ξενοδοχείο · Ιωάννινα", "l", 3.45, false],
-      ["rho", 28.03, 36.24, "Beauty · Ρόδος", "r", 3.54, false],
+      ["her", 25.134, 35.338, "<img src='assets/icons/coffee.svg' alt=''>Καφέ · Ηράκλειο", "r", 1.5, true],
+      ["cha", 24.018, 35.512, "Χανιά", "l", 2.28, true],
+      ["ret", 24.474, 35.366, "Ρέθυμνο", "r", 2.38, true],
+      ["ath", 23.727, 37.984, "Γυμναστήριο · Αθήνα", "r", 3.08, false],
+      ["pat", 21.76, 38.24, "Κατάστημα · Πάτρα", "l", 3.16, false],
+      ["kal", 22.12, 37.06, "Συνεργείο · Καλαμάτα", "l", 3.24, false],
+      ["the", 22.95, 40.64, "Κλινική · Θεσσαλονίκη", "r", 3.32, false],
+      ["lar", 22.42, 39.64, "E-shop · Λάρισα", "r", 3.4, false],
+      ["ioa", 20.85, 39.665, "Ξενοδοχείο · Ιωάννινα", "l", 3.48, false],
+      ["rho", 28.03, 36.24, "Beauty · Ρόδος", "r", 3.56, false],
     ];
     // Vertical frame: labels that would leave the frame sit above the pin or flip side.
     const PORTRAIT_SIDE = { ioa: "u", rho: "l" };
@@ -91,9 +103,19 @@
       tl.fromTo(id + " .lab", { opacity: 0, scale: 0.6, xPercent: u ? -50 : 0, y: u ? 16 : 0, x: u ? 0 : p[4] === "r" ? -16 : 16 },
         { opacity: 1, scale: 1, xPercent: u ? -50 : 0, y: 0, x: 0, duration: 0.26, ease: "back.out(2)" }, p[5] + 0.08);
       // Crete labels make way once the camera pulls back to all of Greece.
-      if (p[6]) tl.to(id + " .lab", { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, 2.3);
+      if (p[6]) tl.to(id + " .lab", { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, 2.8);
     });
-    tl.fromTo("#map-card", { opacity: 0, y: 70, scale: 0.9, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.6)" }, 3.15);
+    tl.fromTo("#map-card", { opacity: 0, y: 70, scale: 0.9, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.6)" }, 3.3);
+    // App icon on white, a blue ping, then a zoom straight through it into the map (reference: Maps icon → "Everywhere").
+    tl.fromTo("#map-icon", { scale: 0.5, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "back.out(2)" }, 0.0);
+    tl.fromTo("#map-ring", { scale: 0.5, opacity: 0 }, { scale: 1.15, opacity: 1, duration: 0.25, ease: "power2.out" }, 0.18);
+    tl.to("#map-icon", { scale: 9, filter: "blur(16px)", duration: 0.28, ease: "power3.in" }, 0.42);
+    tl.to("#map-ring", { scale: 6, opacity: 0, duration: 0.28, ease: "power3.in" }, 0.42);
+    tl.to("#map-intro", { opacity: 0, duration: 0.14, ease: "none" }, 0.56);
+    // Huge word over the streets, smeared in and out like the reference.
+    tl.fromTo("#map-big-t", { opacity: 0, scale: 1.3, filter: "blur(22px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0.58);
+    tl.to("#map-big-t", { scale: 1.05, duration: 0.5, ease: "none" }, 0.88);
+    tl.to("#map-big-t", { scale: 1.7, opacity: 0, filter: "blur(26px)", duration: 0.2, ease: "power2.in" }, 1.36);
     ORMI.zoomIn(tl, "#map-zoom", 0);
     ORMI.push(tl, "#map-cam", 4.2, 1, 1.04);
     ORMI.zoomOut(tl, "#map-zoom", 4.2);

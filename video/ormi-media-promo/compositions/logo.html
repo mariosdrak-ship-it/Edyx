@@ -3,12 +3,15 @@
     #root { position: absolute; inset: 0; }
     #logo-zoom, #logo-cam { position: absolute; inset: 0; }
     #logo-lockup { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-    #logo-markwrap { position: absolute; left: -90px; top: -90px; }
-    #logo-text { position: absolute; left: -330px; top: -60px; height: 120px; display: flex; align-items: center; white-space: nowrap; font-size: 96px; font-weight: 800; letter-spacing: -0.04em; color: #0e1a1f; }
-    #logo-text .o { color: #007a8c; }
-    #logo-caret { display: inline-block; width: 6px; height: 92px; margin-left: 6px; background: #007a8c; border-radius: 3px; }
+    #logo-markwrap { position: absolute; left: -64px; top: -64px; }
+    #logo-tile { width: 128px; height: 128px; border-radius: 32px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(170deg, #ffffff, #eef0f1); box-shadow: 0 26px 44px -18px rgba(0, 30, 40, 0.4), 0 3px 8px -2px rgba(0,0,0,0.1), inset 0 -5px 10px rgba(0,0,0,0.05), inset 0 2px 2px #fff; }
+    #logo-tile .ormi-mark { width: 84px; height: 84px; box-shadow: inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -5px 10px rgba(0,0,0,0.25); }
+    #logo-text { position: absolute; left: -150px; top: -50px; height: 100px; display: flex; align-items: center; white-space: nowrap; font-size: 66px; color: #0b0b0c; }
+    #logo-text .o { color: #8b9095; }
+    #logo-caret { display: inline-block; width: 4px; height: 62px; margin-left: 5px; background: #3849ef; border-radius: 2px; }
     @media (orientation: portrait) {
-      #logo-text { left: -440px; width: 880px; top: 40px; justify-content: center; font-size: 92px; }
+      #logo-text { left: -440px; width: 880px; top: 30px; justify-content: center; font-size: 64px; }
     }
   </style>
   <div id="root" data-composition-id="logo" data-width="1920" data-height="1080">
@@ -16,11 +19,11 @@
       <div id="logo-cam" class="cam">
         <div id="logo-lockup" data-layout-allow-overflow>
           <div id="logo-markwrap">
-            <div id="logo-mark" class="ormi-mark">
+            <div id="logo-tile"><div id="logo-mark" class="ormi-mark">
               <svg viewBox="0 0 180 180"><path d="M72 56 L126 90 L72 124 Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round" /></svg>
-            </div>
+            </div></div>
           </div>
-          <div id="logo-text"><span id="logo-typed"></span><i id="logo-caret"></i></div>
+          <div id="logo-text" class="say"><span id="logo-typed"></span><i id="logo-caret"></i></div>
         </div>
       </div>
     </div>
@@ -29,27 +32,25 @@
     const tl = gsap.timeline({ paused: true });
     const P = ORMI.portrait();
     const FULL = "Content. Οργανωμένα.";
-    const SPLIT = 8; // "Content." in ink, the rest in teal
+    const SPLIT = 8; // "Content." in ink, the rest in soft grey, like the reference's "Work. Organised."
     ORMI.zoomIn(tl, "#logo-zoom", 0);
-    ORMI.push(tl, "#logo-cam", 2.6, 1, 1.06);
-    tl.fromTo("#logo-mark", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 0.05);
-    // Slide the mark aside to make room for the line.
+    ORMI.push(tl, "#logo-cam", 2.6, 1, 1.05);
+    tl.fromTo("#logo-tile", { scale: 0.4, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.8)" }, 0.05);
+    // The tile slides aside to make room for the line.
     if (P) {
-      tl.fromTo("#logo-markwrap", { y: 0 }, { y: -110, duration: 0.42, ease: "power3.inOut" }, 0.62);
-      tl.fromTo("#logo-text", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      tl.fromTo("#logo-markwrap", { y: 0 }, { y: -90, duration: 0.42, ease: "power3.inOut" }, 0.62);
     } else {
-      tl.fromTo("#logo-markwrap", { x: 0 }, { x: -470, duration: 0.42, ease: "power3.inOut" }, 0.62);
-      tl.fromTo("#logo-text", { x: 0 }, { x: -20, duration: 0.01 }, 0);
+      tl.fromTo("#logo-markwrap", { x: 0 }, { x: -300, duration: 0.42, ease: "power3.inOut" }, 0.62);
     }
     const typed = document.querySelector("#logo-typed");
     const o = { n: 0 };
-    tl.fromTo(o, { n: 0 }, { n: FULL.length, duration: 1.0, ease: "none", onUpdate: () => {
+    tl.fromTo(o, { n: 0 }, { n: FULL.length, duration: 0.9, ease: "none", onUpdate: () => {
       const n = Math.floor(o.n);
       const a = FULL.slice(0, Math.min(n, SPLIT)), b = FULL.slice(SPLIT, Math.max(n, SPLIT));
       typed.innerHTML = a + (b ? `<span class="o">${b}</span>` : "");
     } }, 0.95);
     tl.fromTo("#logo-caret", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.9);
-    tl.to("#logo-caret", { opacity: 0, duration: 0.05, repeat: 3, yoyo: true }, 2.0);
+    tl.to("#logo-caret", { opacity: 0, duration: 0.05, repeat: 3, yoyo: true }, 1.95);
     ORMI.zoomOut(tl, "#logo-zoom", 2.6);
     window.__timelines["logo"] = tl;
   </script>

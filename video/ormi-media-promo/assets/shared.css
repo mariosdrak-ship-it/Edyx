@@ -10,7 +10,7 @@
   --accent: #007a8c;
   --gold: #e8cd96;
   --red: #e5484d;
-  --blue: #2f7cf6;
+  --blue: #3849ef;
   --ink: #0e1a1f;
   --muted: #6b7680;
   --font: "Ormi Sans", Inter, sans-serif;
@@ -88,3 +88,6 @@ html, body { margin: 0; overflow: hidden; background: #f7f7f8; font-family: var(
   background: radial-gradient(circle at 35% 28%, #0d7f90 0%, #00566a 45%, #003744 100%);
   box-shadow: 0 40px 70px -26px rgba(0, 55, 68, 0.6), inset 0 3px 6px rgba(255, 255, 255, 0.25), inset 0 -10px 20px rgba(0, 0, 0, 0.25); }
 .ormi-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Reference-style small text: semibold, quiet, lots of air */
+.say { font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: #0b0b0c; white-space: nowrap; }

@@ -4,8 +4,8 @@
     #phone-zoom, #phone-cam { position: absolute; inset: 0; }
     #phone-stage { position: absolute; left: 330px; top: 145px; perspective: 1600px; }
     #phone-copy { position: absolute; left: 900px; top: 0; bottom: 0; width: 900px; display: flex; align-items: center; }
-    #phone-text { font-size: 92px; }
-    #phone-text .word { margin-right: 0.22em; }
+    #phone-text { font-size: 74px; white-space: normal; }
+    #phone-text .word { margin-right: 0.24em; }
     .ig-post { position: absolute; inset: 0; background: #fff; color: #111; }
     .ig-top { position: absolute; top: 58px; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-weight: 700; font-size: 20px; border-bottom: 1px solid #eee; }
     .ig-head { position: absolute; top: 112px; left: 0; right: 0; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-weight: 600; font-size: 15px; }
@@ -29,7 +29,7 @@
     @media (orientation: portrait) {
       #phone-stage { left: 350px; top: 860px; }
       #phone-copy { left: 70px; top: 230px; bottom: auto; width: 940px; height: 520px; justify-content: center; text-align: center; }
-      #phone-text { font-size: 96px; }
+      #phone-text { font-size: 78px; }
     }
   </style>
   <div id="root" data-composition-id="phone" data-width="1920" data-height="1080">
@@ -63,8 +63,8 @@
           </div>
         </div>
         <div id="phone-copy">
-          <h2 id="phone-text" class="headline">
-            <span class="word" id="phone-w1">…και</span><span class="word red" id="phone-w2">κανείς</span><span class="word" id="phone-w3">δεν</span><span class="word" id="phone-w4">τα</span><span class="word" id="phone-w5">βλέπει.</span>
+          <h2 id="phone-text" class="say">
+            <span class="word" id="phone-w1">…και</span><span class="word blue" id="phone-w2">κανείς</span><span class="word" id="phone-w3">δεν</span><span class="word" id="phone-w4">τα</span><span class="word" id="phone-w5">βλέπει.</span>
           </h2>
         </div>
       </div>
@@ -74,8 +74,8 @@
     const tl = gsap.timeline({ paused: true });
     ORMI.zoomIn(tl, "#phone-zoom", 0);
     ORMI.push(tl, "#phone-cam", 2.0, 1, 1.06);
-    tl.fromTo("#phone-device", { rotationY: -48, rotationX: 18, rotationZ: -8, y: 260, opacity: 0, filter: "blur(12px)" },
-      { rotationY: -14, rotationX: 5, rotationZ: -2, y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0.0);
+    tl.fromTo("#phone-device", { rotationY: -70, rotationX: 24, rotationZ: -22, y: 720, opacity: 1, filter: "blur(10px)" },
+      { rotationY: -14, rotationX: 5, rotationZ: -2, y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.0);
     tl.to("#phone-device", { rotationY: -8, rotationX: 3, rotationZ: -1, duration: 1.4, ease: "sine.inOut" }, 0.55);
     tl.fromTo("#phone-insights", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.35);
     // Slow, disappointing count: 0 → 12 views.

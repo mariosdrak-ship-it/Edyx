@@ -77,20 +77,23 @@ EV = [
     (0.00, "tick-light", -24), (0.16, "tick-light", -26), (0.31, "tick-light", -26), (0.46, "tick-light", -25),
     # 1-3 s phone: swish in, Insights box pops, swish out
     (0.96, "swish-air", -22), (1.35, "pop-bubbly", -23), (1.9, "tick-light", -26), (2.94, "swish-air", -23),
-    # 3-4.5 s floating cards: airy swishes as they drift out
-    (3.04, "swish-bright", -22), (3.22, "swish-air", -26), (3.40, "swish-air", -27), (4.40, "swish-air", -24),
-    # 4.5-6 s words tick in, "κολλάει" jams with a tiny glitch
-    (4.58, "tick-light", -25), (4.71, "tick-light", -26), (4.84, "tick-light", -26), (4.97, "tick-light", -26),
-    (5.10, "tick-light", -25), (5.32, "glitch-burst", -27),
+    # 3-4.5 s glossy icon pops, the blue line swishes away, cards scatter in
+    (3.02, "pop-bubbly", -23), (3.30, "swish-air", -23), (3.72, "swish-bright", -22), (3.85, "swish-air", -27), (4.40, "swish-air", -25),
+    # 4.5-6 s words tick in, punch-in to the huge close-up, "κολλάει" jams with a tiny glitch
+    (4.52, "tick-light", -25), (4.60, "tick-light", -26), (4.68, "tick-light", -26), (4.76, "tick-light", -26),
+    (4.84, "tick-light", -25), (5.00, "swish-bright", -21), (5.32, "glitch-burst", -27), (5.80, "swish-air", -25),
     # 6-7.4 s hard cut to black: low thump + digital glitch cluster
     (6.00, "thump", -16), (6.00, "glitch-interference", -22), (6.45, "glitch-burst", -25), (6.90, "glitch-burst", -27),
-    # 7.4-11.6 s map: whoosh in, pins pop, swish on the pull-back, card swishes up
-    (7.65, "pop-bubbly", -24), (9.18, "pop-bubbly", -26), (9.30, "pop-bubbly", -26), (9.55, "swish-air", -24),
-    (10.40, "pop-bubbly", -26), (10.58, "pop-bubbly", -27), (10.76, "pop-bubbly", -27), (10.94, "pop-bubbly", -27),
-    (10.55, "swish-bright", -24),
-    # 11.6-14.4 s phone arrives with a soft thump, icons swish out, phone turns away
-    (11.62, "thump", -19), (12.10, "swish-air", -24), (12.30, "swish-air", -25), (12.50, "tick-light", -27),
-    (13.85, "swish-bright", -22),
+    # 7.4-11.6 s map: icon pops with a ping, zoom through it, huge word lands, pins pop, pull-back, card
+    (7.42, "pop-bubbly", -22), (7.60, "tick-light", -24), (7.85, "swish-bright", -20), (7.98, "thump", -22),
+    (8.76, "swish-air", -23), (8.90, "pop-bubbly", -24), (9.68, "pop-bubbly", -26), (9.78, "pop-bubbly", -26), (9.95, "swish-air", -24),
+    (10.48, "pop-bubbly", -26), (10.64, "pop-bubbly", -27), (10.80, "pop-bubbly", -27), (10.96, "pop-bubbly", -27),
+    (10.70, "swish-bright", -24),
+    # 11.6-14.4 s words tick, phone rises with a soft thump, icons pop round it, pop away, phone spins off
+    (11.65, "tick-light", -25), (11.77, "tick-light", -26), (11.89, "tick-light", -26),
+    (12.34, "swish-air", -22), (12.52, "thump", -19),
+    (12.65, "pop-bubbly", -24), (12.70, "pop-bubbly", -26), (12.75, "pop-bubbly", -25), (12.68, "pop-bubbly", -27),
+    (13.72, "swish-air", -26), (13.93, "swish-bright", -21),
     # 14.4-19.4 s process cards: one bubbly pop each
     (14.85, "pop-bubbly", -22), (15.45, "pop-bubbly", -22), (16.05, "pop-bubbly", -22),
     (16.70, "pop-bubbly", -22), (17.30, "pop-bubbly", -22), (17.95, "pop-bubbly", -22),

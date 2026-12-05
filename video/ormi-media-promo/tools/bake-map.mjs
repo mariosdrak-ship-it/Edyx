@@ -1,4 +1,4 @@
-// Bakes the satellite camera move for the map scene (Esri World Imagery via MapLibre).
+// Bakes the satellite camera move for the map scene (Esri World Street Map via MapLibre).
 // The camera path lives in assets/map/camera.js and is shared with compositions/map.html,
 // so the live pins stay locked to the baked imagery.
 // usage: node tools/bake-map.mjs <landscape|portrait> <path-to-maplibre-gl.js>
@@ -28,7 +28,7 @@ const browser = await chromium.launch({
   args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
 });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
-await page.setContent(`<!doctype html><html><head><style>*{margin:0}html,body{width:${W}px;height:${H}px;overflow:hidden;background:#0a1a24}#map{position:absolute;inset:0}.maplibregl-control-container{display:none}</style></head><body><div id="map"></div></body></html>`);
+await page.setContent(`<!doctype html><html><head><style>*{margin:0}html,body{width:${W}px;height:${H}px;overflow:hidden;background:#e9e6dc}#map{position:absolute;inset:0}.maplibregl-control-container{display:none}</style></head><body><div id="map"></div></body></html>`);
 await page.addScriptTag({ path: maplibre });
 await page.addScriptTag({ content: camJs });
 await page.evaluate(({ W, H, mode }) => {
@@ -38,8 +38,8 @@ await page.evaluate(({ W, H, mode }) => {
     container: "map",
     style: {
       version: 8,
-      sources: { s: { type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 18 } },
-      layers: [{ id: "bg", type: "background", paint: { "background-color": "#0a1a24" } }, { id: "s", type: "raster", source: "s", paint: { "raster-fade-duration": 0 } }],
+      sources: { s: { type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 18 } },
+      layers: [{ id: "bg", type: "background", paint: { "background-color": "#e9e6dc" } }, { id: "s", type: "raster", source: "s", paint: { "raster-fade-duration": 0 } }],
     },
     center: c0.center, zoom: c0.zoom, interactive: false, attributionControl: false, fadeDuration: 0,
     preserveDrawingBuffer: true, maxTileCacheSize: 4000,

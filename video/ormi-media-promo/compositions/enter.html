@@ -2,11 +2,11 @@
   <style>
     #root { position: absolute; inset: 0; }
     #enter-zoom, #enter-cam { position: absolute; inset: 0; }
-    #enter-copy { position: absolute; left: 140px; top: 0; bottom: 0; width: 720px; display: flex; align-items: center; }
-    #enter-text { font-size: 104px; }
-    #enter-text .word { margin-right: 0.2em; }
-    #enter-stage { position: absolute; left: 1060px; top: 145px; width: 380px; height: 790px; perspective: 1500px; z-index: 10; }
-    #enter-orbit { position: absolute; left: 1250px; top: 540px; width: 0; height: 0; }
+    #enter-copy { position: absolute; left: 0; right: 0; top: 0; height: 1080px; display: flex; align-items: center; justify-content: center; z-index: 40; }
+    #enter-text { font-size: 66px; }
+    #enter-text .word { margin: 0 0.12em; }
+    #enter-stage { position: absolute; left: 770px; top: 175px; width: 380px; height: 790px; perspective: 1500px; z-index: 10; }
+    #enter-orbit { position: absolute; left: 960px; top: 570px; width: 0; height: 0; z-index: 20; }
     .enter-icon { position: absolute; left: -60px; top: -60px; }
     /* Café reel */
     .reel { position: absolute; inset: 0; overflow: hidden; background: #1d120b; }
@@ -30,17 +30,17 @@
     .reel-foot .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #f0c27b, #c98a54); border: 2px solid #fff; }
     .reel-foot i { height: 10px; flex: 1; border-radius: 5px; background: rgba(255,255,255,0.7); }
     @media (orientation: portrait) {
-      #enter-copy { left: 60px; right: 60px; width: auto; top: 220px; bottom: auto; height: 300px; justify-content: center; text-align: center; }
-      #enter-text { font-size: 100px; }
-      #enter-stage { left: 350px; top: 800px; }
-      #enter-orbit { left: 540px; top: 1195px; }
+      #enter-copy { height: 1920px; }
+      #enter-text { font-size: 64px; }
+      #enter-stage { left: 350px; top: 600px; }
+      #enter-orbit { left: 540px; top: 995px; }
     }
   </style>
   <div id="root" data-composition-id="enter" data-width="1920" data-height="1080">
     <div id="enter-zoom">
       <div id="enter-cam" class="cam">
         <div id="enter-copy">
-          <h2 id="enter-text" class="headline"><span class="word" id="enter-w1">Εδώ</span><span class="word" id="enter-w2">μπαίνουμε</span><span class="word" id="enter-w3" style="color: #007a8c">εμείς.</span></h2>
+          <h2 id="enter-text" class="say"><span class="word" id="enter-w1">Εδώ</span><span class="word" id="enter-w2">μπαίνουμε</span><span class="word" id="enter-w3" style="color: var(--blue)">εμείς.</span></h2>
         </div>
         <div id="enter-orbit" data-layout-allow-overlap data-layout-allow-overflow>
           <div id="enter-i1" class="enter-icon appicon ig"><img src="assets/icons/instagram.svg" alt="" /></div>
@@ -91,14 +91,18 @@
     const D = 2.8;
     ORMI.zoomIn(tl, "#enter-zoom", 0);
     ORMI.push(tl, "#enter-cam", D, 1, 1.06);
+    const P = ORMI.portrait();
+    // Small line first, then it lifts to the top while the phone rises in, like the reference.
     ["#enter-w1", "#enter-w2", "#enter-w3"].forEach((w, i) => {
-      tl.fromTo(w, { opacity: 0, y: 50, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0.08 + i * 0.14);
+      tl.fromTo(w, { opacity: 0, y: 14, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power2.out" }, 0.05 + i * 0.12);
     });
-    // Phone swings in from the side, then turns away at the end.
-    tl.fromTo("#enter-device", { rotationY: 88, rotationX: 6, x: 260, opacity: 0.2, filter: "blur(10px)" },
-      { rotationY: -16, rotationX: 4, x: 0, opacity: 1, filter: "blur(0px)", duration: 0.62, ease: "expo.out" }, 0.0);
-    tl.to("#enter-device", { rotationY: 10, rotationX: 2, duration: 1.55, ease: "sine.inOut" }, 0.62);
-    tl.to("#enter-device", { rotationY: -100, x: -120, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in" }, 2.2);
+    tl.fromTo("#enter-copy", { y: 0, scale: 1 }, { y: P ? -790 : -470, scale: 0.8, duration: 0.45, ease: "power3.inOut" }, 0.5);
+    tl.fromTo("#enter-device", { rotationY: -64, rotationX: 22, rotationZ: -24, y: P ? 1700 : 1150, filter: "blur(10px)" },
+      { rotationY: -14, rotationX: 5, rotationZ: -3, y: 0, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.74);
+    tl.to("#enter-device", { rotationY: 8, rotationX: 2, rotationZ: 0, duration: 0.95, ease: "sine.inOut" }, 1.4);
+    // Spins away with motion blur.
+    tl.to("#enter-device", { rotationY: 200, y: -60, scale: 0.9, opacity: 0, filter: "blur(12px)", duration: 0.45, ease: "power3.in" }, 2.33);
+    tl.to("#enter-copy", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 2.3);
     // The reel plays.
     tl.fromTo("#enter-prog", { width: "0%" }, { width: "100%", duration: D, ease: "none" }, 0);
     tl.fromTo("#enter-reel-bg", { scale: 1, x: 0 }, { scale: 1.18, x: -18, duration: D, ease: "none" }, 0);
@@ -108,31 +112,18 @@
     tl.fromTo("#enter-b3", { x: 0, y: 0 }, { x: 30, y: 40, duration: D, ease: "none" }, 0);
     tl.fromTo("#enter-s1", { y: 30, opacity: 0.2 }, { y: -40, opacity: 0.9, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
     tl.fromTo("#enter-s2", { y: 10, opacity: 0.8 }, { y: -50, opacity: 0.2, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
-    // Icons spring out from behind the phone and orbit it in depth.
-    const P = ORMI.portrait();
-    const RX = P ? 420 : 400, RY = P ? 470 : 330;
-    const icons = ["#enter-i1", "#enter-i2", "#enter-i3", "#enter-i4", "#enter-i5", "#enter-i6"];
-    const springOut = gsap.parseEase("elastic.out(1, 0.55)"), flyOff = gsap.parseEase("power3.in");
-    const clamp01 = (x) => Math.max(0, Math.min(1, x));
-    // Radius as a pure function of time: spring out from behind the phone, fly off at the end.
-    const radius = (i, t) => springOut(clamp01((t - 0.5 - i * 0.07) / 0.7)) + 1.6 * flyOff(clamp01((t - 2.3) / 0.45));
-    function orbit() {
-      const t = tl.time();
-      icons.forEach((sel, i) => {
-        const a = (i / icons.length) * Math.PI * 2 + t * 1.05 - 0.6;
-        const r = radius(i, t);
-        const depth = Math.sin(a); // >0 in front of the phone
-        const el = document.querySelector(sel);
-        const s = 0.82 + 0.3 * (depth + 1) / 2;
-        el.style.transform = `translate(${(Math.cos(a) * RX * r).toFixed(1)}px, ${(depth * RY * 0.42 * r - Math.cos(a * 1.0) * 40 * r).toFixed(1)}px) scale(${(s * Math.min(1, 0.3 + r)).toFixed(3)})`;
-        el.style.zIndex = depth > 0 ? 30 : 1;
-        el.style.filter = depth > 0 ? "none" : `blur(${(1.5 * -depth * r).toFixed(2)}px)`;
-      });
-    }
-    icons.forEach((sel, i) => {
-      tl.fromTo(sel + " img", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.5 + i * 0.07);
+    // Icons pop in around the phone, float, then pop away before it spins, like the reference.
+    const POS = P
+      ? [[-360, -330, 1.0], [350, -270, 0.95], [-400, 60, 0.85], [390, 120, 1.05], [-300, 420, 0.95], [300, 470, 0.85]]
+      : [[-330, -250, 1.0], [320, -200, 0.95], [-400, 60, 0.85], [380, 90, 1.05], [-270, 330, 0.95], [290, 350, 0.85]];
+    ["#enter-i1", "#enter-i2", "#enter-i3", "#enter-i4", "#enter-i5", "#enter-i6"].forEach((sel, i) => {
+      const [x, y, sc] = POS[i];
+      const t0 = 1.05 + [0, 0.05, 0.1, 0.03, 0.12, 0.08][i];
+      tl.fromTo(sel, { x: x * 0.35, y: y * 0.35, scale: 0, rotation: (i % 2 ? 1 : -1) * 30 },
+        { x, y, scale: sc, rotation: (i % 2 ? 1 : -1) * 6, duration: 0.45, ease: "back.out(2.2)" }, t0);
+      tl.to(sel, { y: y - 16, rotation: (i % 2 ? -1 : 1) * 4, duration: 0.9, ease: "sine.inOut" }, t0 + 0.45);
+      tl.to(sel, { scale: 0, opacity: 0, duration: 0.2, ease: "back.in(2)" }, 2.1 + i * 0.03);
     });
-    tl.fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: D, ease: "none", onUpdate: orbit }, 0);
     ORMI.zoomOut(tl, "#enter-zoom", D);
     window.__timelines["enter"] = tl;
   </script>

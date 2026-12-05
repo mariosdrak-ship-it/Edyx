@@ -2,34 +2,35 @@
   <style>
     #root { position: absolute; inset: 0; }
     #stuck-zoom, #stuck-cam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-    #stuck-line { font-size: 112px; text-align: center; padding: 0 120px; }
-    #stuck-line .word { margin: 0 0.11em; }
-    @media (orientation: portrait) { #stuck-line { font-size: 108px; padding: 0 60px; line-height: 1.12; } }
+    #stuck-line { font-size: 70px; text-align: center; }
+    #stuck-line .word { margin: 0 0.1em; }
+    @media (orientation: portrait) { #stuck-line { font-size: 52px; } }
   </style>
   <div id="root" data-composition-id="stuck" data-width="1920" data-height="1080">
     <div id="stuck-zoom">
-      <div id="stuck-cam" class="cam">
-        <h1 id="stuck-line" class="headline">
-          <span class="word" id="stuck-w1">Έτσι,</span>
-          <span class="word" id="stuck-w2">η</span>
-          <span class="word" id="stuck-w3">επιχείρησή</span>
-          <span class="word" id="stuck-w4">σου</span>
-          <span class="word blue" id="stuck-w5">κολλάει</span>
+      <div id="stuck-cam" class="cam" data-layout-allow-overflow>
+        <h1 id="stuck-line" class="say" data-layout-allow-overflow>
+          <span class="word" id="stuck-w1">Έτσι,</span><span class="word" id="stuck-w2">η</span><span class="word" id="stuck-w3">επιχείρησή</span><span class="word" id="stuck-w4">σου</span><span class="word blue" id="stuck-w5">κολλάει</span>
         </h1>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    ORMI.zoomIn(tl, "#stuck-zoom", 0);
-    ORMI.push(tl, "#stuck-cam", 1.5, 1, 1.14);
+    const P = ORMI.portrait();
+    // Like the reference's "So, progress slows": small line, a fast punch-in to a huge cropped close-up
+    // on the blue word, a slow drift, then back out soft before the hard cut.
     ["#stuck-w1", "#stuck-w2", "#stuck-w3", "#stuck-w4", "#stuck-w5"].forEach((w, i) => {
-      tl.fromTo(w, { opacity: 0, y: 44, scale: 0.6, filter: "blur(10px)" },
-        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "back.out(2.2)" }, 0.08 + i * 0.13);
+      tl.fromTo(w, { opacity: 0, y: 12, filter: "blur(12px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.02 + i * 0.08);
     });
-    // "κολλάει" gets stuck: a short jammed shudder.
-    tl.fromTo("#stuck-w5", { x: 0 }, { x: 7, duration: 0.04, repeat: 7, yoyo: true, ease: "none" }, 0.82);
-    tl.to("#stuck-w5", { x: 0, duration: 0.04 }, 1.14);
+    const BIG = P ? 3.4 : 2.9, X = P ? -560 : -560;
+    tl.fromTo("#stuck-cam", { scale: 1, x: 0 }, { scale: BIG, x: X, duration: 0.2, ease: "power3.out" }, 0.5);
+    tl.to("#stuck-cam", { x: X + (P ? 260 : 220), duration: 0.6, ease: "none" }, 0.7);
+    tl.to("#stuck-cam", { scale: 1, x: 0, filter: "blur(6px)", opacity: 0.6, duration: 0.2, ease: "power2.inOut" }, 1.3);
+    // "κολλάει" jams for a moment.
+    tl.fromTo("#stuck-w5", { x: 0 }, { x: 5, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, 0.82);
+    tl.to("#stuck-w5", { x: 0, duration: 0.04 }, 1.06);
     window.__timelines["stuck"] = tl;
   </script>
 </template>

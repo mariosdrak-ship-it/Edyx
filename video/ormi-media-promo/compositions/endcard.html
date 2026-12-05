@@ -1,14 +1,14 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; background: #000; }
+    #root { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 65% at 50% 48%, #3a3a3b 0%, #141415 50%, #030303 100%); }
     #endcard-glow { position: absolute; left: 50%; top: 46%; width: 1300px; height: 700px; margin: -350px 0 0 -650px; border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(0, 122, 140, 0.32) 0%, rgba(0, 55, 68, 0.12) 40%, rgba(0,0,0,0) 70%); }
+      background: radial-gradient(ellipse, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(0,0,0,0) 70%); }
     #endcard-cam { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    #endcard-word { color: #fff; font-size: 150px; font-weight: 800; letter-spacing: -0.055em; }
-    #endcard-cta { margin-top: 18px; color: #e8cd96; font-size: 54px; font-weight: 700; letter-spacing: -0.02em; }
+    #endcard-word { color: #fff; font-size: 118px; font-weight: 600; letter-spacing: -0.035em; text-shadow: 0 0 22px rgba(255,255,255,0.5), 0 0 70px rgba(255,255,255,0.22); }
+    #endcard-cta { margin-top: 14px; color: #e8cd96; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
     #endcard-legal { position: absolute; left: 100px; right: 100px; bottom: 70px; text-align: center; color: #8b9298; font-size: 28px; font-weight: 500; }
     @media (orientation: portrait) {
-      #endcard-word { font-size: 160px; } #endcard-cta { font-size: 56px; padding: 0 60px; }
+      #endcard-word { font-size: 120px; } #endcard-cta { font-size: 48px; padding: 0 60px; }
       #endcard-legal { bottom: 150px; font-size: 30px; left: 80px; right: 80px; line-height: 1.35; }
     }
   </style>

@@ -5,10 +5,22 @@
     .pain-card { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 22px; padding: 26px 38px 26px 26px; white-space: nowrap; }
     .pain-card .ic { width: 68px; height: 68px; border-radius: 20px; background: #fdecec; display: flex; align-items: center; justify-content: center; flex: none; }
     .pain-card .ic svg { width: 36px; height: 36px; }
-    .pain-card .t { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+    .pain-card .t { font-size: 46px; font-weight: 700; letter-spacing: -0.03em; }
+    #pain-pan { position: absolute; inset: 0; }
+    #pain-line { position: absolute; left: 0; top: 0; overflow: visible; }
+    #pain-icon { position: absolute; left: 960px; top: 540px; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 46px; overflow: hidden;
+      background: linear-gradient(180deg, #ffffff, #eef0f2); box-shadow: 0 36px 60px -22px rgba(0, 30, 40, 0.45), inset 0 -6px 12px rgba(0,0,0,0.07), inset 0 2px 2px #fff; }
+    #pain-icon .ph { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; border-radius: 22px; background: linear-gradient(140deg, #ffb36b, #f5576c 55%, #a33cf0); }
+    #pain-icon .sun { position: absolute; left: 56px; top: 52px; width: 30px; height: 30px; border-radius: 50%; background: #fff3c4; }
+    #pain-icon .hill { position: absolute; left: 34px; right: 34px; bottom: 34px; height: 56px; background: rgba(255,255,255,0.85); clip-path: polygon(0 100%, 0 60%, 30% 20%, 55% 55%, 75% 35%, 100% 70%, 100% 100%); }
+    @media (orientation: portrait) { #pain-icon { left: 540px; top: 960px; } }
   </style>
   <div id="root" data-composition-id="pain" data-width="1920" data-height="1080">
     <div id="pain-zoom">
+      <div id="pain-pan" data-layout-allow-overflow>
+        <svg id="pain-line" width="1920" height="1920" data-layout-ignore><path id="pain-path" fill="none" stroke="#3b7cf6" stroke-width="9" stroke-linecap="round" /></svg>
+        <div id="pain-icon"><i class="ph"></i><i class="sun"></i><i class="hill"></i></div>
+      </div>
       <div id="pain-cam" class="cam">
         <div id="pain-c1" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="t"><span class="red">0</span> μηνύματα</span></div>
         <div id="pain-c2" class="pain-card fcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span><span class="t"><span class="red">3</span> likes</span></div>
@@ -25,14 +37,28 @@
     const L = P
       ? [[-120, -600, -5, 0.95, 0], [180, -330, 4, 1.0, 0], [-60, -40, -2, 1.08, 0], [140, 270, 5, 0.92, 1.5], [-110, 560, -4, 1.0, 0]]
       : [[-520, -270, -6, 0.95, 0], [470, -300, 5, 0.9, 1.5], [-450, 250, 4, 1.0, 0], [500, 220, -4, 1.05, 0], [10, -10, -2, 1.12, 0]];
+    // Reference move: a glossy app icon, a blue line draws out of it and the camera follows the line away.
+    const cx = P ? 540 : 960, cy = P ? 960 : 540;
+    const d = P ? `M${cx} ${cy + 80} C ${cx - 60} ${cy + 260}, ${cx + 260} ${cy + 220}, ${cx + 300} ${cy + 420} S ${cx + 420} ${cy + 720}, ${cx + 900} ${cy + 760}`
+                : `M${cx + 60} ${cy + 60} C ${cx + 200} ${cy + 220}, ${cx + 420} ${cy - 80}, ${cx + 620} ${cy + 60} S ${cx + 980} ${cy + 260}, ${cx + 1500} ${cy + 120}`;
+    const path = document.querySelector("#pain-path");
+    path.setAttribute("d", d);
+    const len = path.getTotalLength() || 1600;
+    path.setAttribute("stroke-dasharray", `${len} ${len + 40}`);
+    tl.fromTo("#pain-icon", { scale: 0.55, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.8)" }, 0.0);
+    tl.fromTo(path, { attr: { "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power1.in" }, 0.22);
+    tl.fromTo("#pain-pan", { x: 0, y: 0 }, P ? { x: -380, y: -560, duration: 0.6, ease: "power2.in" } : { x: -900, y: -60, duration: 0.6, ease: "power2.in" }, 0.25);
+    tl.to("#pain-pan", { opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "none" }, 0.72);
+    // Then the cards scatter in with depth of field.
     ["#pain-c1", "#pain-c2", "#pain-c3", "#pain-c4", "#pain-c5"].forEach((c, i) => {
       const [x, y, r, s, b] = L[i];
-      tl.fromTo(c, { xPercent: -50, yPercent: -50, x: x * 0.15, y: y * 0.15, rotation: -r * 2, scale: 0.35, opacity: 0, filter: "blur(22px)" },
-        { x, y, rotation: r, scale: s, opacity: 1, filter: `blur(${b}px)`, duration: 0.42, ease: "expo.out" }, 0.04 + i * 0.09);
-      tl.to(c, { x: x * 1.1, y: y * 1.1 - 14, rotation: r * 1.6, duration: 1.0, ease: "none" }, 0.46 + i * 0.09);
+      const t0 = 0.72 + i * 0.05;
+      tl.fromTo(c, { xPercent: -50, yPercent: -50, x: x * 1.6 + 400, y: y * 1.4, rotation: r * 2, scale: 0.6, opacity: 0, filter: "blur(22px)" },
+        { x, y, rotation: r, scale: s, opacity: 1, filter: `blur(${b + (i % 2 ? 3 : 0)}px)`, duration: 0.38, ease: "expo.out" }, t0);
+      tl.to(c, { x: x * 1.08 - 30, y: y * 1.08 - 10, rotation: r * 1.4, duration: 1.5 - t0 - 0.38, ease: "none" }, t0 + 0.38);
     });
     ORMI.zoomIn(tl, "#pain-zoom", 0);
-    ORMI.push(tl, "#pain-cam", 1.5, 1, 1.07);
+    ORMI.push(tl, "#pain-cam", 1.5, 1, 1.05);
     ORMI.zoomOut(tl, "#pain-zoom", 1.5);
     window.__timelines["pain"] = tl;
   </script>
